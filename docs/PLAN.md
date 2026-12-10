@@ -6,7 +6,7 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 ---
 
 ## Fase 0 · Preparación (≈ 1 día)
-- [ ] Crear el repositorio en GitHub y clonarlo en `D:\2-PROYECTOS VARIOS\0_Proyecto_Sport`.
+- [x] Crear el repositorio en GitHub y clonarlo en `D:\2-PROYECTOS VARIOS\0_Proyecto_Sport`.
 - [x] Crear el proyecto Next.js (TypeScript, Tailwind, ESLint, App Router, carpeta `src/`).
 - [x] Instalar shadcn/ui, `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `date-fns`, `@date-fns/tz`, `lucide-react`.
 - [x] Crear el proyecto en Supabase (Project_SPORT_SP, São Paulo) y aplicar la migración inicial.
