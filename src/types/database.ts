@@ -267,20 +267,26 @@ export type Database = {
       opening_hours: {
         Row: {
           close_time: string
-          is_open: boolean
+          created_at: string
+          id: string
+          minute_range: unknown
           open_time: string
           weekday: number
         }
         ComputedFields: never
         Insert: {
-          close_time?: string
-          is_open?: boolean
-          open_time?: string
+          close_time: string
+          created_at?: string
+          id?: string
+          minute_range?: never
+          open_time: string
           weekday: number
         }
         Update: {
           close_time?: string
-          is_open?: boolean
+          created_at?: string
+          id?: string
+          minute_range?: never
           open_time?: string
           weekday?: number
         }

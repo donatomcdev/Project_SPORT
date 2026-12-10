@@ -33,7 +33,7 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
 |---|---|
 | RN-01 | El sistema gestiona **una sola cancha**. |
 | RN-02 | Los turnos se arman con **bloques de 30 min**, con una **duración mínima de 1 h** (ej.: 1 h, 1 h 30, 2 h). Inicio y fin deben caer en :00 o :30. |
-| RN-03 | El **horario de atención es configurable por día de la semana** (apertura y cierre; un día puede estar cerrado). Una reserva no puede cruzar el cierre ni la medianoche. |
+| RN-03 | El **horario de atención es configurable por día de la semana** y cada día puede tener **una o varias franjas** con pausas entre ellas (ej.: 08:00–12:30 y 19:00–23:00, sin atención por la tarde). Un día sin franjas está cerrado. Las franjas de un mismo día no se solapan. Una reserva debe caber completa dentro de **una sola franja**: no puede cruzar una pausa, el cierre ni la medianoche. |
 | RN-04 | El personal puede **bloquear períodos** (feriados, mantenimiento, eventos), sea un día completo o una franja. Durante un bloqueo no se puede reservar. |
 | RN-05 | **Precio:** cada bloque de 30 min cuesta la mitad de la tarifa por hora vigente. Hay **tarifa diurna** y **tarifa nocturna** (desde `night_starts_at`, por defecto 18:00). |
 | RN-06 | **Promociones:** tienen su propio precio por hora y pueden limitarse por fechas, días de la semana y franja horaria. Reemplazan la tarifa normal en los bloques donde aplican; si varias coinciden, gana la más barata. |
@@ -75,7 +75,7 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
 - **RF-13** **Bandeja de comprobantes por revisar**: lista con imagen ampliable y botones Aprobar o Rechazar (con motivo). Un contador visible en el menú.
 - **RF-14** **Clientes**: buscador, historial de cada cliente, inasistencias, bloquear y desbloquear. **Empleados** (solo el admin): asignar o quitar el rol de empleado.
 - **RF-15** **Configuración**:
-  - Horario de atención por día de la semana.
+  - Horario de atención por día de la semana, con una o varias franjas por día.
   - Períodos bloqueados (crear, listar y eliminar).
   - Tarifas diurna y nocturna, y la hora de inicio nocturna.
   - Promociones (crear, activar o desactivar).

@@ -17,12 +17,14 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Lee CLAUDE.md y docs/ARQUITECTURA.md. Ejecuta la Fase 0 de docs/PLAN.md: inicializa el proyecto Next.js en esta carpeta (sin borrar CLAUDE.md, docs/ ni supabase/), instala las dependencias, configura shadcn/ui con un tema verde césped, crea src/lib/supabase/{client,server,middleware}.ts con @supabase/ssr y los helpers src/lib/dates.ts (zona America/La_Paz) y src/lib/money.ts (Bs). Explícame cada paso."
 
 ## Fase 1 · Autenticación, perfiles y layout (≈ 2 días)
-- [ ] Login y registro con email + contraseña, recuperación de contraseña.
-- [ ] Botón "Continuar con Google" y ruta `/auth/callback`.
-- [ ] Middleware: protege `(cliente)` y `/admin/**` (rol staff).
-- [ ] Pantalla `/perfil/completar` obligatoria si falta el celular (RN-18).
-- [ ] Layout responsivo: barra inferior en el celular, menú lateral del admin en escritorio, header con el nombre de la cancha.
-- [ ] Página `/perfil`.
+- [x] Login y registro con email + contraseña, recuperación de contraseña.
+- [x] Botón "Continuar con Google" y ruta `/auth/callback`.
+- [x] Middleware: protege `(cliente)` y `/admin/**` (rol staff).
+- [x] Pantalla `/perfil/completar` obligatoria si falta el celular (RN-18).
+- [x] Layout responsivo: barra inferior en el celular, menú lateral del admin en escritorio, header con el nombre de la cancha.
+- [x] Página `/perfil`.
+- [x] Tema visual de Vico's Sport (Figma) y pantalla Splash.
+- [x] Horarios con varias franjas por día (migración `20261210230000_opening_hours_time_ranges`, RN-03).
 
 > **Prompt:** "Implementa la Fase 1 de docs/PLAN.md según SPEC §4.1 y §5. Usa Server Actions para los formularios con validación Zod en español. El middleware debe redirigir a /login si no hay sesión y a / si un cliente entra a /admin."
 

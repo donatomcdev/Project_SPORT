@@ -67,7 +67,7 @@ erDiagram
   BOOKING_EVENTS { bigint id PK; uuid booking_id FK; text event; uuid actor_id; jsonb data }
 ```
 
-Tablas de configuración sin relaciones: `settings` (una sola fila), `opening_hours` (7 filas) y `blocked_periods`.
+Tablas de configuración sin relaciones: `settings` (una sola fila), `opening_hours` (una fila por franja de atención; un día puede tener varias o ninguna) y `blocked_periods`.
 
 **Restricción clave:**
 ```sql

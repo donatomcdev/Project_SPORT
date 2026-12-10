@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 
@@ -15,22 +15,35 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Titles (Display/*): sporty condensed font, like the logo.
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "Reservas · Cancha de Futsal",
-  description: "Reserva tu horario en la cancha de futsal en pocos pasos.",
+  title: {
+    default: "Vico's Sport · Reservas de cancha de futsal",
+    template: "%s · Vico's Sport",
+  },
+  description:
+    "Reserva tu horario en la cancha de futsal Vico's Sport en pocos pasos.",
+  icons: { icon: "/brand/logo.png", apple: "/brand/logo.png" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#16a34a",
+  themeColor: "#123a24",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}
