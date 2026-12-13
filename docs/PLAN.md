@@ -29,12 +29,12 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 1 de docs/PLAN.md según SPEC §4.1 y §5. Usa Server Actions para los formularios con validación Zod en español. El middleware debe redirigir a /login si no hay sesión y a / si un cliente entra a /admin."
 
 ## Fase 2 · Disponibilidad y reserva (≈ 3 días)
-- [ ] Componente `DayStrip`: hoy + 30 días, deslizable, con el día seleccionado resaltado.
-- [ ] Componente `SlotGrid`: datos de `get_availability(date)`, estados libre, ocupado y pasado, y etiquetas Nocturno y Promo.
-- [ ] Selector de duración (1 h, 1 h 30, 2 h…) limitado a bloques libres consecutivos y al cierre.
-- [ ] Resumen con `calculate_booking_price` (total, adelanto y saldo).
-- [ ] `create_booking`, manejando los errores de la RPC (horario tomado, cuenta bloqueada, sin celular).
-- [ ] Páginas públicas `/` y `/cancha` (leen `settings`, `opening_hours` y `promotions`).
+- [x] Componente `DayStrip`: hoy + 30 días, deslizable, con el día seleccionado resaltado.
+- [x] Componente `SlotGrid`: datos de `get_availability(date)`, estados libre, ocupado y pasado, y etiquetas Nocturno y Promo.
+- [x] Selector de duración (1 h, 1 h 30, 2 h…) limitado a bloques libres consecutivos y al cierre.
+- [x] Resumen con `calculate_booking_price` (total, adelanto y saldo).
+- [x] `create_booking`, manejando los errores de la RPC (horario tomado, cuenta bloqueada, sin celular).
+- [x] Páginas públicas `/` y `/cancha` (leen `settings`, `opening_hours` y `promotions`).
 
 > **Prompt:** "Implementa la Fase 2 (SPEC RF-05, RF-06, RN-02 a RN-07, RN-11). La UI no calcula precios: usa las RPC get_availability y calculate_booking_price. Escribe tests en Vitest para la lógica que arma las duraciones válidas a partir de los bloques libres."
 

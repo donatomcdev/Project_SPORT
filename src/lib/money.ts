@@ -16,3 +16,18 @@ export function formatBs(amount: number | string | null | undefined): string {
     .format(Number.isFinite(value) ? value : 0)
     .replace(/\s/g, "\u00A0");
 }
+
+const bobShortFormatter = new Intl.NumberFormat("es-BO", {
+  style: "currency",
+  currency: "BOB",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+/** Short form for rates and tiles, without zero decimals: 80 → "Bs 80", 37.5 → "Bs 37,5". */
+export function formatBsShort(amount: number | string | null | undefined): string {
+  const value = typeof amount === "string" ? Number(amount) : (amount ?? 0);
+  return bobShortFormatter
+    .format(Number.isFinite(value) ? value : 0)
+    .replace(/\s/g, " ");
+}

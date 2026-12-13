@@ -1,34 +1,45 @@
 import { ArrowRight, Clock, Moon, Users } from "lucide-react";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
+import { LocationCard } from "@/components/court/location-card";
+import { PromoCard, TariffCards } from "@/components/court/tariff-cards";
 import { PublicHeader } from "@/components/layout/public-header";
 import { buttonVariants } from "@/components/ui/button";
+import { weekdayOf } from "@/lib/booking/days";
+import { rangesForWeekday } from "@/lib/court";
+import { getCourtInfo } from "@/lib/data/court";
+import { toDateKeyLaPaz } from "@/lib/dates";
+import { formatDuration } from "@/lib/booking/durations";
 import { cn } from "@/lib/utils";
 
-/**
- * P1 · Inicio. Phase 1 ships the hero and navigation; tariffs, promotions
- * and the location card read the database and arrive in Phase 2.
- */
-export default function HomePage() {
+/** P1 · Inicio: hero, current tariffs, active promotions and how to get there. */
+export default async function HomePage() {
+  const court = await getCourtInfo();
+
   return (
     <div className="flex min-h-dvh flex-1 flex-col">
       <section className="relative overflow-hidden rounded-b-[28px] bg-pitch-900">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
         <img
-          src="/brand/auth-lines.svg"
+          src="/brand/home-lines.svg"
           alt=""
           width={360}
-          height={260}
-          className="pointer-events-none absolute top-24 -right-10 h-[260px] w-[360px] opacity-80"
+          height={560}
+          className="pointer-events-none absolute top-0 right-0 h-[560px] w-[360px]"
         />
         <div className="relative mx-auto flex max-w-md flex-col gap-6 px-4 pt-5 pb-7 lg:max-w-2xl">
           <PublicHeader />
-          <div className="flex flex-col gap-4 pt-4">
+          <div className="flex flex-col gap-4 pt-2">
+            <Suspense fallback={<span className="h-8" />}>
+              <OpenToday />
+            </Suspense>
             <h1 className="font-display text-[44px] leading-[0.95] text-white">
               Reserva tu <span className="text-fire-yellow">cancha</span> en 1 minuto
             </h1>
             <p className="text-base leading-[1.5] text-green-100">
-              Elige el día y la hora, paga el 20 % con QR y listo. Sin llamadas.
+              Elige el día y la hora, paga el {court.depositPercent} % con QR y listo. Sin llamadas.
             </p>
           </div>
           <Link href="/reservar" className={cn(buttonVariants({ variant: "brand", size: "xl" }), "w-full")}>
@@ -38,16 +49,55 @@ export default function HomePage() {
           <ul className="grid grid-cols-3 gap-2">
             <Feature icon={Users} title="5 vs 5" caption="Futsal" />
             <Feature icon={Moon} title="Nocturno" caption="con luces" />
-            <Feature icon={Clock} title="Turnos" caption="desde 1 h" />
+            <Feature icon={Clock} title="Turnos" caption={`desde ${formatDuration(court.minBookingMinutes)}`} />
           </ul>
         </div>
       </section>
 
+      <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-6 lg:max-w-2xl">
+        <section className="flex flex-col gap-3" aria-labelledby="tariffs-heading">
+          <div className="flex items-center justify-between">
+            <h2 id="tariffs-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
+              Tarifas vigentes
+            </h2>
+            <Link href="/cancha" className="flex h-11 items-center text-sm font-semibold text-green-700">
+              Ver todo
+            </Link>
+          </div>
+          <TariffCards court={court} />
+          {court.promotions.map((promo) => (
+            <PromoCard key={promo.id} promo={promo} />
+          ))}
+        </section>
+
+        <section className="flex flex-col gap-3" aria-labelledby="location-heading">
+          <h2 id="location-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
+            Cómo llegar
+          </h2>
+          <LocationCard court={court} />
+        </section>
+      </div>
+
       <footer className="mt-auto px-4 py-8 text-center text-xs leading-[1.8] text-ink-500">
-        <p>Vico&apos;s Sport · Reservas online</p>
+        <p>{court.name} · Reservas online</p>
         <p>Horarios en hora de La Paz</p>
       </footer>
     </div>
+  );
+}
+
+/** "Abierto hoy · 08:00 – 12:30 · 19:00 – 23:00" (depends on today's date, so it is dynamic). */
+async function OpenToday() {
+  await connection();
+  const court = await getCourtInfo();
+  const ranges = rangesForWeekday(court.openingHours, weekdayOf(toDateKeyLaPaz()));
+  const open = ranges.length > 0;
+
+  return (
+    <p className="flex w-fit items-center gap-2 rounded-full bg-pitch-800 px-3 py-1.5 text-xs font-semibold text-white">
+      <span className={cn("size-2 rounded-full", open ? "bg-green-400" : "bg-ink-300")} aria-hidden />
+      {open ? `Abierto hoy · ${ranges.join(" · ")}` : "Hoy cerrado"}
+    </p>
   );
 }
 

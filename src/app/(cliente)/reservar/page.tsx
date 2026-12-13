@@ -1,25 +1,81 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { ComingSoon } from "@/components/layout/coming-soon";
-import { PageHeader } from "@/components/layout/page-header";
+import { BookingPicker } from "@/components/booking/booking-picker";
+import { DayStrip } from "@/components/booking/day-strip";
 import { requireCompleteProfile } from "@/lib/auth/session";
+import { bookingDays, dayHeading, monthLabel } from "@/lib/booking/days";
+import { getCourtInfo } from "@/lib/data/court";
+import { getAvailability } from "@/lib/rpc/bookings";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Reservar" };
 
-export default function ReservePage() {
+/** C1 · Reservar: day strip → slots → duration → summary → confirm. */
+export default function ReservePage({ searchParams }: PageProps<"/reservar">) {
   return (
     <>
-      <PageHeader title="Reservar" subtitle="Elige el día, el horario y la duración." />
-      <Suspense>
-        <Guard />
+      <header className="flex flex-col gap-0.5 px-4 pt-5 pb-4">
+        <h1 className="font-display text-[32px] leading-none text-ink-900">Reservar</h1>
+        <p className="text-xs leading-[1.4] text-ink-500">Vico&apos;s Sport · Cancha de futsal</p>
+      </header>
+      <Suspense fallback={<ReserveSkeleton />}>
+        <ReserveContent searchParams={searchParams} />
       </Suspense>
-      <ComingSoon title="Disponibilidad y reserva" phase={2} />
     </>
   );
 }
 
-async function Guard() {
+async function ReserveContent({ searchParams }: Pick<PageProps<"/reservar">, "searchParams">) {
   await requireCompleteProfile("/reservar");
-  return null;
+  const [{ dia }, court] = await Promise.all([searchParams, getCourtInfo()]);
+
+  const now = new Date();
+  const openWeekdays = new Set(court.openingHours.map((h) => h.weekday));
+  const days = bookingDays(court.maxAdvanceDays, openWeekdays, now);
+  const requested = typeof dia === "string" ? dia : undefined;
+  const selected =
+    days.find((d) => d.key === requested) ?? days.find((d) => !d.isClosed) ?? days[0];
+
+  const supabase = await createClient();
+  const availability = await getAvailability(supabase, selected.key);
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="-mt-1 rounded-b-[28px] bg-white pb-4 shadow-card">
+        <DayStrip days={days} selectedKey={selected.key} monthLabel={monthLabel(selected.key)} />
+      </div>
+      {availability.error !== null ? (
+        <p role="alert" className="mx-4 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          {availability.error}
+        </p>
+      ) : (
+        <BookingPicker
+          key={selected.key}
+          dayHeading={dayHeading(selected.key)}
+          slots={availability.data}
+          nowMs={now.getTime()}
+          nightStartsAt={court.nightStartsAt}
+          minBookingMinutes={court.minBookingMinutes}
+          slotMinutes={court.slotMinutes}
+          depositPercent={court.depositPercent}
+          pendingExpiryMinutes={court.pendingExpiryMinutes}
+        />
+      )}
+    </div>
+  );
+}
+
+function ReserveSkeleton() {
+  return (
+    <div className="flex flex-col gap-5 px-4" aria-busy>
+      <div className="h-[120px] animate-pulse rounded-2xl bg-white" />
+      <div className="h-11 animate-pulse rounded-full bg-white" />
+      <div className="grid grid-cols-3 gap-2">
+        {Array.from({ length: 9 }, (_, i) => (
+          <div key={i} className="h-[68px] animate-pulse rounded-xl bg-white" />
+        ))}
+      </div>
+    </div>
+  );
 }
