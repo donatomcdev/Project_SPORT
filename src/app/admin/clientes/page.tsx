@@ -1,10 +1,10 @@
-import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { AdminPageHeader } from "@/components/admin/admin-header";
 import { CustomerRow } from "@/components/admin/customer-row";
+import { LiveSearch } from "@/components/admin/live-search";
 import { requireStaff } from "@/lib/auth/session";
 import { countCustomers, searchProfiles } from "@/lib/data/admin";
 import { getCourtInfo } from "@/lib/data/court";
@@ -39,18 +39,12 @@ async function Customers({ searchParams }: Pick<PageProps<"/admin/clientes">, "s
   return (
     <>
       <AdminPageHeader title="Clientes" subtitle={`${counts.total} registrados · ${counts.blocked} bloqueados`}>
-        <form action="/admin/clientes" className="relative lg:max-w-md">
-          {filter !== "todos" && <input type="hidden" name="f" value={filter} />}
-          <Search className="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-500" aria-hidden />
-          <input
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder="Buscar por nombre o celular"
-            aria-label="Buscar cliente"
-            className="h-12 w-full rounded-xl bg-white pr-4 pl-12 text-base text-ink-900 outline-none placeholder:text-ink-500 lg:shadow-card"
-          />
-        </form>
+        <LiveSearch
+          placeholder="Buscar por nombre o celular"
+          label="Buscar cliente"
+          className="lg:max-w-md"
+          inputClassName="bg-white lg:shadow-card"
+        />
         <nav className="flex gap-2 overflow-x-auto" aria-label="Filtros">
           <Chip href={href("todos")} active={filter === "todos"}>Todos</Chip>
           <Chip href={href("faltas")} active={filter === "faltas"}>Con faltas</Chip>

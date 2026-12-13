@@ -1,9 +1,10 @@
-import { Lock, Plus, Search } from "lucide-react";
+import { Lock, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AdminPageHeader } from "@/components/admin/admin-header";
 import { EmployeeRoleButton } from "@/components/admin/customer-actions";
+import { LiveSearch } from "@/components/admin/live-search";
 import { requireAdmin } from "@/lib/auth/session";
 import { searchProfiles } from "@/lib/data/admin";
 import { initials } from "@/lib/initials";
@@ -64,17 +65,11 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
         <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-card">
           <h2 className="font-display text-[22px] leading-none text-ink-900">Agregar empleado</h2>
           <p className="text-sm text-ink-500">Busca a una persona que ya tenga cuenta de cliente y dale el rol de empleado.</p>
-          <form action="/admin/empleados" className="relative">
-            <Search className="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-500" aria-hidden />
-            <input
-              name="q"
-              type="search"
-              defaultValue={q}
-              placeholder="Nombre o celular"
-              aria-label="Buscar cliente"
-              className="h-12 w-full rounded-xl border-[1.5px] border-ink-200 pr-4 pl-12 text-base outline-none focus-visible:border-green-700"
-            />
-          </form>
+          <LiveSearch
+            placeholder="Nombre o celular"
+            label="Buscar cliente"
+            inputClassName="border-[1.5px] border-ink-200 focus-visible:border-green-700"
+          />
           {found.length > 0 && (
             <ul className="flex flex-col gap-2">
               {found.map((p) => (
