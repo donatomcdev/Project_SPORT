@@ -104,3 +104,16 @@ export function osmEmbedUrl(lat: number, lng: number, delta = 0.004): string {
   const bbox = [lng - delta, lat - delta / 2, lng + delta, lat + delta / 2].join(",");
   return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
 }
+
+/** "Banco: BCP\nCuenta: 1-234" → [{ label: "Banco", value: "BCP" }, …]. Lines without ":" keep an empty label. */
+export function parseDetails(text: string | null | undefined): { label: string; value: string }[] {
+  if (!text) return [];
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const i = line.indexOf(":");
+      return i === -1 ? { label: "", value: line } : { label: line.slice(0, i).trim(), value: line.slice(i + 1).trim() };
+    });
+}

@@ -75,3 +75,27 @@ export async function createBooking(
   if (error || !data) return { data: null, error: message(error) };
   return { data: { id: data.id, status: data.status }, error: null };
 }
+
+/** RPC submit_receipt: registers the uploaded receipt and confirms the booking (RN-10). */
+export async function submitReceipt(
+  supabase: Client,
+  bookingId: string,
+  receiptPath: string,
+): Promise<RpcResult<{ id: string; status: string }>> {
+  const { data, error } = await supabase.rpc("submit_receipt", {
+    p_booking_id: bookingId,
+    p_receipt_path: receiptPath,
+  });
+  if (error || !data) return { data: null, error: message(error) };
+  return { data: { id: data.id, status: data.status }, error: null };
+}
+
+/** RPC cancel_booking: the database decides whether the deposit is kept (RN-12). */
+export async function cancelBooking(
+  supabase: Client,
+  bookingId: string,
+): Promise<RpcResult<{ id: string; depositRetained: boolean }>> {
+  const { data, error } = await supabase.rpc("cancel_booking", { p_booking_id: bookingId });
+  if (error || !data) return { data: null, error: message(error) };
+  return { data: { id: data.id, depositRetained: data.deposit_retained }, error: null };
+}

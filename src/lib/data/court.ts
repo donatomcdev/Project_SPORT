@@ -24,6 +24,10 @@ export type CourtInfo = {
   whatsappPhone: string | null;
   rulesText: string | null;
   photos: string[];
+  /** Public URL of the payment QR image, or null until staff uploads one. */
+  paymentQrUrl: string | null;
+  /** Free text, one "Label: value" per line (e.g. "Banco: BCP"). */
+  bankDetails: string | null;
   dayRate: number;
   nightRate: number;
   nightStartsAt: string;
@@ -48,7 +52,7 @@ export const COURT_CACHE_TAG = "court";
 export async function getCourtInfo(): Promise<CourtInfo> {
   "use cache";
   cacheTag(COURT_CACHE_TAG);
-  cacheLife("hours");
+  cacheLife("minutes"); // short: payment QR and bank details must update quickly
 
   const supabase = createPublicClient();
   const today = toDateKeyLaPaz();
@@ -76,6 +80,8 @@ export async function getCourtInfo(): Promise<CourtInfo> {
     whatsappPhone: s.whatsapp_phone,
     rulesText: s.rules_text,
     photos: (s.photos ?? []).map(publicAssetUrl),
+    paymentQrUrl: s.payment_qr_path ? publicAssetUrl(s.payment_qr_path) : null,
+    bankDetails: s.bank_details,
     dayRate: Number(s.day_rate_per_hour),
     nightRate: Number(s.night_rate_per_hour),
     nightStartsAt: s.night_starts_at.slice(0, 5),

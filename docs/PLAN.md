@@ -39,11 +39,11 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 2 (SPEC RF-05, RF-06, RN-02 a RN-07, RN-11). La UI no calcula precios: usa las RPC get_availability y calculate_booking_price. Escribe tests en Vitest para la lógica que arma las duraciones válidas a partir de los bloques libres."
 
 ## Fase 3 · Pago del adelanto, mis reservas y cancelación (≈ 3 días)
-- [ ] `/reservar/[id]/pago`: QR (`settings.payment_qr_path`), datos bancarios, monto y `CountdownTimer` con `expires_at`.
-- [ ] `ReceiptUpload`: sube a `receipts/{uid}/{bookingId}-{timestamp}.{ext}` (comprime las imágenes en el cliente a ≤ 1 MB) y luego llama a `submit_receipt`.
-- [ ] Al llegar a 0 la cuenta regresiva, muestra "El horario se liberó" con un botón para volver a reservar.
-- [ ] `/mis-reservas`: Próximas / Historial, estados y acciones.
-- [ ] Cancelación con un diálogo que advierte si es tardía (RN-12) y llama a `cancel_booking`.
+- [x] `/reservar/[id]/pago`: QR (`settings.payment_qr_path`), datos bancarios, monto y `CountdownTimer` con `expires_at`.
+- [x] `ReceiptUpload`: sube a `receipts/{uid}/{bookingId}-{timestamp}.{ext}` (comprime las imágenes en el cliente a ≤ 1 MB) y luego llama a `submit_receipt`.
+- [x] Al llegar a 0 la cuenta regresiva, muestra "El horario se liberó" con un botón para volver a reservar.
+- [x] `/mis-reservas`: Próximas / Historial, estados y acciones.
+- [x] Cancelación con un diálogo que advierte si es tardía (RN-12) y llama a `cancel_booking`.
 
 > **Prompt:** "Implementa la Fase 3 (SPEC RF-07 a RF-09, RN-08 a RN-10 y RN-12). El diálogo de cancelación debe calcular si faltan menos de 12 h (settings.free_cancel_hours) solo para mostrar la advertencia; la decisión final la toma la RPC cancel_booking."
 

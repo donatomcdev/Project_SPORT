@@ -62,3 +62,14 @@ describe("other helpers", () => {
     expect(whatsappLink(null)).toBeNull();
   });
 });
+
+describe("parseDetails", () => {
+  it("splits label and value per line", async () => {
+    const { parseDetails } = await import("./court");
+    expect(parseDetails("Banco: BCP\nN.º de cuenta: 201-5\nSolo texto")).toEqual([
+      { label: "Banco", value: "BCP" },
+      { label: "N.º de cuenta", value: "201-5" },
+      { label: "", value: "Solo texto" },
+    ]);
+  });
+});

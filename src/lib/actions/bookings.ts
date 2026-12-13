@@ -5,7 +5,9 @@ import { z } from "zod";
 
 import {
   calculateBookingPrice,
+  cancelBooking,
   createBooking,
+  submitReceipt,
   type BookingPrice,
   type RpcResult,
 } from "@/lib/rpc/bookings";
@@ -37,6 +39,39 @@ export async function reserveBooking(
   if (result.data) {
     revalidatePath("/reservar");
     revalidatePath("/mis-reservas");
+  }
+  return result;
+}
+
+const idSchema = z.uuid();
+
+/** Called after the browser uploaded the file to receipts/{uid}/…; confirms the booking. */
+export async function confirmReceipt(
+  bookingId: string,
+  receiptPath: string,
+): Promise<RpcResult<{ id: string; status: string }>> {
+  if (!idSchema.safeParse(bookingId).success || typeof receiptPath !== "string") {
+    return { data: null, error: "Reserva no encontrada" };
+  }
+  const supabase = await createClient();
+  const result = await submitReceipt(supabase, bookingId, receiptPath);
+  if (result.data) {
+    revalidatePath("/mis-reservas");
+    revalidatePath(`/reservar/${bookingId}/pago`);
+  }
+  return result;
+}
+
+/** Customer cancellation (RN-12). */
+export async function cancelMyBooking(
+  bookingId: string,
+): Promise<RpcResult<{ id: string; depositRetained: boolean }>> {
+  if (!idSchema.safeParse(bookingId).success) return { data: null, error: "Reserva no encontrada" };
+  const supabase = await createClient();
+  const result = await cancelBooking(supabase, bookingId);
+  if (result.data) {
+    revalidatePath("/mis-reservas");
+    revalidatePath("/reservar");
   }
   return result;
 }
