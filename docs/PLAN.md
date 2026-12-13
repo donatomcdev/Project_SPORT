@@ -48,12 +48,12 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 3 (SPEC RF-07 a RF-09, RN-08 a RN-10 y RN-12). El diálogo de cancelación debe calcular si faltan menos de 12 h (settings.free_cancel_hours) solo para mostrar la advertencia; la decisión final la toma la RPC cancel_booking."
 
 ## Fase 4 · Panel admin: agenda y operación (≈ 4 días)
-- [ ] `/admin` Agenda diaria (lista) y semanal (grilla), con colores por estado.
-- [ ] Reserva manual (`create_manual_booking`): buscador de clientes o datos de un invitado, y un check de "adelanto pagado".
-- [ ] `/admin/reservas/[id]`: detalle, comprobante (URL firmada), bitácora y acciones: `cancel_booking` (con la opción de retener), `register_payment`, `mark_no_show`, `mark_refunded`.
-- [ ] Botones de WhatsApp (`src/lib/whatsapp.ts`) con plantillas.
-- [ ] `/admin/comprobantes`: bandeja de `receipt_review = 'pending_review'` con aprobar y rechazar.
-- [ ] `/admin/clientes` (bloquear y desbloquear) y `/admin/empleados` (solo el admin, `set_user_role`).
+- [x] `/admin` Agenda diaria (lista) y semanal (grilla), con colores por estado.
+- [x] Reserva manual (`create_manual_booking`): buscador de clientes o datos de un invitado, y un check de "adelanto pagado".
+- [x] `/admin/reservas/[id]`: detalle, comprobante (URL firmada), bitácora y acciones: `cancel_booking` (con la opción de retener), `register_payment`, `mark_no_show`, `mark_refunded`.
+- [x] Botones de WhatsApp (`src/lib/whatsapp.ts`) con plantillas.
+- [x] `/admin/comprobantes`: bandeja de `receipt_review = 'pending_review'` con aprobar y rechazar.
+- [x] `/admin/clientes` (bloquear y desbloquear) y `/admin/empleados` (solo el admin, `set_user_role`).
 
 > **Prompt:** "Implementa la Fase 4 (SPEC RF-10 a RF-14, RN-13 a RN-15, RN-17, RN-20). La agenda diaria debe ser cómoda en el celular. Oculta /admin/empleados si el usuario no es admin y verifica el rol también en el servidor."
 

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import { BrandMark } from "@/components/brand/brand-mark";
 import { AdminBottomNav } from "@/components/layout/admin-nav";
-import { AdminSidebarContent, AdminSidebarFallback } from "@/components/layout/admin-sidebar";
+import { AdminBottomNavWithCount, AdminSidebarContent, AdminSidebarFallback } from "@/components/layout/admin-sidebar";
 
 /**
  * Staff panel. Access: src/proxy.ts (first check) + requireStaff()/requireAdmin()
@@ -21,7 +21,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         </Suspense>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col pb-24 lg:pb-10">{children}</div>
-      <AdminBottomNav />
+      <Suspense fallback={<AdminBottomNav />}>
+        <AdminBottomNavWithCount />
+      </Suspense>
     </div>
   );
 }

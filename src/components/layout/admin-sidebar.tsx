@@ -2,19 +2,21 @@ import { LogOut } from "lucide-react";
 
 import { signOut } from "@/lib/actions/auth";
 import { requireStaff } from "@/lib/auth/session";
+import { countPendingReceipts } from "@/lib/data/admin";
 import { initials } from "@/lib/initials";
 
-import { AdminSidebarNav } from "./admin-nav";
+import { AdminBottomNav, AdminSidebarNav } from "./admin-nav";
 
 const ROLE_LABEL = { admin: "Administrador", employee: "Empleado", customer: "Cliente" } as const;
 
 /** Role-aware part of the sidebar (reads the session, so it streams in). */
 export async function AdminSidebarContent() {
   const session = await requireStaff();
+  const pendingReceipts = await countPendingReceipts();
   return (
     <>
       <nav aria-label="Panel del personal" className="flex-1">
-        <AdminSidebarNav isAdmin={session.role === "admin"} />
+        <AdminSidebarNav isAdmin={session.role === "admin"} pendingReceipts={pendingReceipts} />
       </nav>
       <div className="flex items-center gap-3 rounded-2xl bg-pitch-800 p-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-red text-sm font-semibold text-white">
@@ -47,4 +49,10 @@ export function AdminSidebarFallback() {
       <div className="h-[60px] animate-pulse rounded-2xl bg-pitch-800" />
     </>
   );
+}
+
+/** Phone bottom bar with the receipts counter (RF-13). */
+export async function AdminBottomNavWithCount() {
+  await requireStaff();
+  return <AdminBottomNav pendingReceipts={await countPendingReceipts()} />;
 }

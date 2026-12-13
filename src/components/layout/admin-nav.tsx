@@ -24,9 +24,9 @@ const SETTINGS: NavLink = { href: "/admin/configuracion", label: "Configuración
 const REPORTS: NavLink = { href: "/admin/reportes", label: "Reportes", icon: ChartColumn };
 
 /** Desktop sidebar links (A1 · Agenda escritorio). Empleados only for the admin. */
-export function AdminSidebarNav({ isAdmin }: { isAdmin: boolean }) {
+export function AdminSidebarNav({ isAdmin, pendingReceipts = 0 }: { isAdmin: boolean; pendingReceipts?: number }) {
   const pathname = usePathname();
-  const links = [AGENDA, RECEIPTS, CUSTOMERS, ...(isAdmin ? [EMPLOYEES] : []), SETTINGS, REPORTS];
+  const links = [AGENDA, { ...RECEIPTS, badge: pendingReceipts }, CUSTOMERS, ...(isAdmin ? [EMPLOYEES] : []), SETTINGS, REPORTS];
 
   return (
     <ul className="flex flex-col gap-1">
@@ -44,7 +44,12 @@ export function AdminSidebarNav({ isAdmin }: { isAdmin: boolean }) {
               )}
             >
               <Icon className={cn("size-5", active ? "text-fire-yellow" : "text-green-100")} aria-hidden />
-              {link.label}
+              <span className="flex-1">{link.label}</span>
+              {link.badge ? (
+                <span className="flex min-w-6 items-center justify-center rounded-full bg-state-review px-1.5 text-xs leading-6 font-semibold text-white">
+                  {link.badge}
+                </span>
+              ) : null}
             </Link>
           </li>
         );
@@ -54,10 +59,10 @@ export function AdminSidebarNav({ isAdmin }: { isAdmin: boolean }) {
 }
 
 /** Phone bottom bar: Agenda · Comprobantes · Clientes · Más (SPEC §5). */
-export function AdminBottomNav() {
+export function AdminBottomNav({ pendingReceipts = 0 }: { pendingReceipts?: number }) {
   const links: NavLink[] = [
     AGENDA,
-    RECEIPTS,
+    { ...RECEIPTS, badge: pendingReceipts },
     CUSTOMERS,
     {
       href: "/admin/mas",
