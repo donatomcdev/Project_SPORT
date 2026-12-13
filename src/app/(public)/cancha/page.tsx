@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronLeft, Clock, Flame, ImageIcon, MessageCircle, Moon } from "lucide-react";
+import { ArrowRight, ChevronLeft, Clock, Flame, ImageIcon, MessageCircle, Moon, ScrollText } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,21 +7,20 @@ import { Logo } from "@/components/brand/logo";
 import { LocationCard } from "@/components/court/location-card";
 import { dayTariffRange, promotionWhen } from "@/components/court/tariff-cards";
 import { buttonVariants } from "@/components/ui/button";
-import { parseRules, weeklySchedule, whatsappLink } from "@/lib/court";
+import { weeklySchedule, whatsappLink } from "@/lib/court";
 import { getCourtInfo } from "@/lib/data/court";
 import { formatBsShort } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "La cancha",
-  description: "Ubicación, horarios, tarifas y reglas de la cancha de futsal.",
+  description: "Ubicación, horarios y tarifas de la cancha de futsal.",
 };
 
 /** P2 · Cancha: photos, location, opening hours, tariffs and rules (all from the database). */
 export default async function CourtPage() {
   const court = await getCourtInfo();
   const schedule = weeklySchedule(court.openingHours);
-  const rules = parseRules(court.rulesText);
   const whatsapp = whatsappLink(court.whatsappPhone, `Hola, tengo una consulta sobre ${court.name}.`);
   const [cover, ...thumbs] = court.photos;
 
@@ -108,15 +107,13 @@ export default async function CourtPage() {
           </p>
         </Card>
 
-        <Card title="Reglas de la cancha" id="reglas">
-          <ul className="flex flex-col gap-3">
-            {rules.map((rule) => <RuleItem key={rule}>{rule}</RuleItem>)}
-            <RuleItem id="cancelacion">
-              Cancela gratis hasta {court.freeCancelHours} h antes; después se retiene el adelanto.
-            </RuleItem>
-            <RuleItem>Con {court.noShowBlockThreshold} inasistencias, la cuenta se bloquea.</RuleItem>
-          </ul>
-        </Card>
+        <Link
+          href="/reglas"
+          className={cn(buttonVariants({ size: "xl" }), "w-full rounded-xl bg-[#f79920] text-pitch-900 hover:bg-[#e8890f]")}
+        >
+          <ScrollText aria-hidden />
+          Ver reglas
+        </Link>
       </div>
 
       {/* Fixed actions */}
@@ -157,17 +154,6 @@ function TariffRow({ icon, iconClass, name, detail, price, priceClass }: {
         <p className="text-xs leading-[1.4] text-ink-500">{detail}</p>
       </div>
       <p className={cn("shrink-0 text-base font-semibold", priceClass)}>{formatBsShort(price)} / h</p>
-    </li>
-  );
-}
-
-function RuleItem({ id, children }: { id?: string; children: React.ReactNode }) {
-  return (
-    <li id={id} className="flex scroll-mt-4 items-start gap-2.5 text-sm leading-[1.45] text-ink-700">
-      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-green-100">
-        <Check className="size-3.5 text-green-700" aria-hidden />
-      </span>
-      {children}
     </li>
   );
 }

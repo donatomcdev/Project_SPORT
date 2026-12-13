@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Moon, Users } from "lucide-react";
+import { ArrowRight, Clock, Moon, ScrollText, Users } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -56,18 +56,20 @@ export default async function HomePage() {
 
       <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-6 lg:max-w-2xl">
         <section className="flex flex-col gap-3" aria-labelledby="tariffs-heading">
-          <div className="flex items-center justify-between">
-            <h2 id="tariffs-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
-              Tarifas vigentes
-            </h2>
-            <Link href="/cancha" className="flex h-11 items-center text-sm font-semibold text-green-700">
-              Ver todo
-            </Link>
-          </div>
+          <h2 id="tariffs-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
+            Tarifas vigentes
+          </h2>
           <TariffCards court={court} />
           {court.promotions.map((promo) => (
             <PromoCard key={promo.id} promo={promo} />
           ))}
+          <Link
+            href="/reglas"
+            className={cn(buttonVariants({ size: "xl" }), "w-full rounded-xl bg-[#f79920] text-pitch-900 hover:bg-[#e8890f]")}
+          >
+            <ScrollText aria-hidden />
+            Ver reglas
+          </Link>
         </section>
 
         <section className="flex flex-col gap-3" aria-labelledby="location-heading">
