@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Check, Clock, Flame, Loader2, Moon } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Clock, Flame, Loader2, Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -171,10 +171,17 @@ export function BookingPicker({
                 Promo
               </span>
             )}
-            {showsNight && (
-              <span className="flex items-center gap-1 rounded-full bg-pitch-900 px-2.5 py-1 font-display text-xs text-fire-yellow not-italic">
-                <Moon className="size-3.5" aria-hidden />
-                Nocturno
+            {visible.length > 0 && (
+              <span
+                className={cn(
+                  "flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs not-italic",
+                  showsNight
+                    ? "bg-pitch-900 text-fire-yellow"
+                    : "border-[1.5px] border-green-200 bg-white text-green-700",
+                )}
+              >
+                {showsNight ? <Moon className="size-3.5" aria-hidden /> : <Sun className="size-3.5" aria-hidden />}
+                {showsNight ? "Nocturno" : "Diurno"}
               </span>
             )}
           </div>
