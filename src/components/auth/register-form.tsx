@@ -122,11 +122,11 @@ export function RegisterForm() {
             </span>
             <span className="text-xs leading-[1.4] text-ink-700">
               Acepto las{" "}
-              <Link href="/cancha#reglas" className="text-green-700 underline-offset-2 hover:underline">
+              <Link href="/reglas" className="text-green-700 underline-offset-2 hover:underline">
                 reglas de la cancha
               </Link>{" "}
               y la{" "}
-              <Link href="/cancha#cancelacion" className="text-green-700 underline-offset-2 hover:underline">
+              <Link href="/reglas#cancelacion" className="text-green-700 underline-offset-2 hover:underline">
                 política de cancelación
               </Link>
               .

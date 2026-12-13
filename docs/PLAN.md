@@ -34,7 +34,7 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 - [x] Selector de duración (1 h, 1 h 30, 2 h…) limitado a bloques libres consecutivos y al cierre.
 - [x] Resumen con `calculate_booking_price` (total, adelanto y saldo).
 - [x] `create_booking`, manejando los errores de la RPC (horario tomado, cuenta bloqueada, sin celular).
-- [x] Páginas públicas `/` y `/cancha` (leen `settings`, `opening_hours` y `promotions`).
+- [x] Páginas públicas `/` y `/reglas` (leen `settings`, `opening_hours` y `promotions`).
 
 > **Prompt:** "Implementa la Fase 2 (SPEC RF-05, RF-06, RN-02 a RN-07, RN-11). La UI no calcula precios: usa las RPC get_availability y calculate_booking_price. Escribe tests en Vitest para la lógica que arma las duraciones válidas a partir de los bloques libres."
 

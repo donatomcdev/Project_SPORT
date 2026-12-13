@@ -100,7 +100,7 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
 | # | Pantalla | Ruta | Contenido |
 |---|---|---|---|
 | P1 | Inicio | `/` | Hero con fotos, botón "Reservar", tarifas vigentes, promociones activas y un resumen de la ubicación. |
-| P2 | Info de la cancha | `/cancha` | Fotos, dirección con mapa embebido (OpenStreetMap o Google Maps embed), tarifas, horarios, reglas y botón de WhatsApp. |
+| P2 | Reglas | `/reglas` | Reglas de la cancha (editables en `settings.rules_text`), política de cancelación e inasistencias, y botón para reservar. Se abre con "Ver reglas" en el Inicio. |
 | P3 | Login y registro | `/login`, `/registro` | Email + contraseña, botón "Continuar con Google" y enlace a recuperar la contraseña. |
 
 ### Cliente (requiere sesión)
