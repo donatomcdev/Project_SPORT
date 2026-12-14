@@ -58,8 +58,9 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
       </BackHeader>
 
       <div className="grid gap-3 px-4 pt-4 lg:grid-cols-2 lg:items-start lg:px-8">
-        <div className="flex flex-col gap-3">
-          <Card>
+        {/* On phones the columns dissolve so the actions come right after the customer. */}
+        <div className="flex flex-col gap-3 max-lg:contents">
+          <Card className="max-lg:order-1">
             <div className="flex items-center gap-3">
               <Avatar url={b.customer?.avatar_url} name={b.name} className="size-12 bg-pitch-900 font-semibold text-fire-yellow" />
               <div className="flex min-w-0 flex-col">
@@ -95,7 +96,7 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
             )}
           </Card>
 
-          <Card title="Turno">
+          <Card title="Turno" className="max-lg:order-3">
             <dl className="flex flex-col gap-2.5 text-sm">
               <Row label="Fecha"><span className="capitalize">{formatLaPaz(b.startsAt, "EEEE d 'de' MMMM")}</span></Row>
               <Row label="Horario">
@@ -113,7 +114,7 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
             </dl>
           </Card>
 
-          <Card title="Pagos">
+          <Card title="Pagos" className="max-lg:order-4">
             <dl className="flex flex-col gap-2.5 text-sm">
               <Row label="Total">{formatBs(b.totalPrice)}</Row>
               <Row label="Adelanto" valueClass={b.amountPaid >= b.depositAmount ? "text-state-confirmed" : "text-state-pending-ink"}>
@@ -129,10 +130,23 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
           </Card>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 max-lg:contents">
+          <div className="max-lg:order-2 has-[>div:empty]:hidden">
+            <BookingActions
+              bookingId={b.id}
+              status={b.status}
+              started={Date.parse(b.startsAt) <= nowMs}
+              noShow={b.noShow}
+              balance={pay.balance}
+              amountPaid={b.amountPaid}
+              refundDue={b.refundDue}
+            />
+          </div>
+
           {(b.receiptUrl || b.receiptReview !== "not_uploaded") && (
             <Card
               title="Comprobante"
+              className="max-lg:order-5"
               aside={
                 b.receiptReview === "approved"
                   ? `Aprobado${b.reviewedBy ? ` por ${b.reviewedBy}` : ""}`
@@ -150,7 +164,7 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
             </Card>
           )}
 
-          <Card title="Bitácora">
+          <Card title="Bitácora" className="max-lg:order-6">
             <ol className="flex flex-col gap-3">
               {b.events.map((e) => (
                 <li key={e.id} className="flex gap-3">
@@ -164,16 +178,6 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
               {b.events.length === 0 && <li className="text-sm text-ink-500">Sin movimientos.</li>}
             </ol>
           </Card>
-
-          <BookingActions
-            bookingId={b.id}
-            status={b.status}
-            started={Date.parse(b.startsAt) <= nowMs}
-            noShow={b.noShow}
-            balance={pay.balance}
-            amountPaid={b.amountPaid}
-            refundDue={b.refundDue}
-          />
         </div>
       </div>
     </>
@@ -199,15 +203,17 @@ function Card({
   title,
   aside,
   asideClass,
+  className,
   children,
 }: {
   title?: string;
   aside?: string;
   asideClass?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-3.5 rounded-2xl bg-white p-4 shadow-card">
+    <section className={cn("flex flex-col gap-3.5 rounded-2xl bg-white p-4 shadow-card", className)}>
       {title && (
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-xs text-ink-500 not-italic">{title}</h2>

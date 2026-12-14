@@ -144,6 +144,7 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
           <AgendaDay
             items={buildDayTimeline(openingRangesFor(court.openingHours, dateKey), bookings)}
             closed={openingRangesFor(court.openingHours, dateKey).length === 0}
+            nowMs={dateKey === todayKey ? now.getTime() : undefined}
           />
         )}
       </div>
