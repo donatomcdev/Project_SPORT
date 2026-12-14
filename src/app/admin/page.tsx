@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -44,12 +44,16 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
   const todayKey = toDateKeyLaPaz(now);
   const dateKey = parseDateKey(params.d, now);
   const week = params.v === "semana";
+  // Cancelled bookings free their slot: hidden unless staff asks to see them.
+  const showCancelled = params.canceladas === "1";
 
   const days = week ? weekKeys(weekStartKey(dateKey)) : [dateKey];
   const { from, to } = rangeBounds(days[0], days.at(-1)!);
   const [bookings, court] = await Promise.all([getAgendaBookings(from, to), getCourtInfo()]);
 
   const active = bookings.filter((b) => b.status !== "cancelled");
+  const cancelledCount = bookings.length - active.length;
+  const visible = showCancelled ? bookings : active;
   const counts = {
     total: active.length,
     pending: active.filter((b) => agendaTone(b) === "pending").length,
@@ -59,7 +63,7 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
   const step = week ? 7 : 1;
   const prev = shiftDateKey(dateKey, -step);
   const next = shiftDateKey(dateKey, step);
-  const qs = (d: string, v = week) => `/admin?d=${d}${v ? "&v=semana" : ""}`;
+  const qs = (d: string, v = week, c = showCancelled) => `/admin?d=${d}${v ? "&v=semana" : ""}${c ? "&canceladas=1" : ""}`;
 
   const title = week
     ? `${formatLaPaz(fromLaPazLocal(days[0], "12:00"), "d")} al ${formatLaPaz(fromLaPazLocal(days[6], "12:00"), "d 'de' MMMM")}`
@@ -135,14 +139,26 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
           <Stat value={counts.review} label="Por revisar" className="bg-blue-100 text-state-review-ink" href="/admin/comprobantes" />
         </div>
 
+        {cancelledCount > 0 && (
+          <Link
+            href={qs(dateKey, week, !showCancelled)}
+            className="-my-1 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-ink-700"
+          >
+            {showCancelled ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+            {showCancelled
+              ? "Ocultar canceladas"
+              : `Ver ${cancelledCount === 1 ? "1 cancelada" : `${cancelledCount} canceladas`}`}
+          </Link>
+        )}
+
         {week ? (
           <>
             <AgendaLegend />
-            <AgendaWeek days={days} bookings={bookings} fromHour={fromHour} toHour={toHour} todayKey={todayKey} nowMs={now.getTime()} />
+            <AgendaWeek days={days} bookings={visible} fromHour={fromHour} toHour={toHour} todayKey={todayKey} nowMs={now.getTime()} />
           </>
         ) : (
           <AgendaDay
-            items={buildDayTimeline(openingRangesFor(court.openingHours, dateKey), bookings)}
+            items={buildDayTimeline(openingRangesFor(court.openingHours, dateKey), visible)}
             closed={openingRangesFor(court.openingHours, dateKey).length === 0}
             nowMs={dateKey === todayKey ? now.getTime() : undefined}
           />
