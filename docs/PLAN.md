@@ -58,10 +58,12 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 4 (SPEC RF-10 a RF-14, RN-13 a RN-15, RN-17, RN-20). La agenda diaria debe ser cómoda en el celular. Oculta /admin/empleados si el usuario no es admin y verifica el rol también en el servidor."
 
 ## Fase 5 · Configuración (≈ 3 días)
-- [ ] Pestañas: Horarios · Bloqueos · Tarifas y promos · Reservas fijas · Cancha · Parámetros.
-- [ ] Reservas fijas: al guardar, llamar a `generate_recurring_bookings()` y mostrar cuántas se generaron.
-- [ ] Subida de fotos y del QR al bucket `public-assets`.
-- [ ] Mapa de la cancha (iframe de OpenStreetMap con lat y lng; gratis, sin API key).
+- [x] Pestañas: Horarios · Bloqueos · Tarifas y promos · Reservas fijas · Cancha · Parámetros.
+- [x] Reservas fijas: al guardar, llamar a `generate_recurring_bookings()` y mostrar cuántas se generaron.
+- [x] Subida de fotos y del QR al bucket `public-assets`.
+- [x] Mapa de la cancha (iframe de OpenStreetMap con lat y lng; gratis, sin API key).
+- [x] Foto de perfil (clientes y personal): por defecto la de Google si entró con Google, o sus iniciales si no hay foto; además puede subir una foto de la galería desde Perfil (se comprime en el navegador). Se ve en Perfil, la barra superior y la agenda y el detalle del admin.
+- [x] Agenda: tocar un espacio libre abre la Reserva manual con el día y la hora cargados, en la vista por día y por semana (se mantiene el botón "Reserva manual").
 
 > **Prompt:** "Implementa la Fase 5 (SPEC RF-15, RN-03 a RN-06 y RN-16). Cada pestaña es un formulario independiente con Zod y un toast de confirmación."
 

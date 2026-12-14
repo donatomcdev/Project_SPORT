@@ -178,7 +178,7 @@ export function ManualBookingForm({ initialDate, initialTime, openingHours, slot
 
 const SELECT = "h-12 w-full rounded-xl border border-ink-200 bg-white px-3 text-base outline-none focus-visible:border-green-700 disabled:opacity-50";
 
-function CustomerPicker({ value, onChange }: { value: CustomerItem | null; onChange: (c: CustomerItem | null) => void }) {
+export function CustomerPicker({ value, onChange }: { value: CustomerItem | null; onChange: (c: CustomerItem | null) => void }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<CustomerItem[]>([]);
   const [loading, startSearch] = useTransition();

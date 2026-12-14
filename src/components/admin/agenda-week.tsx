@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { agendaTone, type AgendaBooking } from "@/lib/admin/agenda";
@@ -74,8 +75,24 @@ export function AgendaWeek({
                 backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${ROW_PX - 1}px, #efefec ${ROW_PX - 1}px ${ROW_PX}px)`,
               }}
             >
+              {hours.flatMap((h, i) =>
+                [0, 30].map((m) => {
+                  const t = `${String(h % 24).padStart(2, "0")}:${m ? "30" : "00"}`;
+                  return (
+                    <Link
+                      key={t}
+                      href={`/admin/reservas/nueva?d=${key}&t=${t}`}
+                      aria-label={`Reserva manual el ${key} a las ${t}`}
+                      className="group absolute inset-x-0 flex items-center justify-center hover:bg-green-100/70"
+                      style={{ top: i * ROW_PX + (m ? ROW_PX / 2 : 0), height: ROW_PX / 2 }}
+                    >
+                      <Plus className="size-4 text-green-700 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
+                    </Link>
+                  );
+                }),
+              )}
               {key === todayKey && nowTop > 0 && nowTop < hours.length && (
-                <span className="absolute inset-x-0 z-10 h-0.5 bg-brand-red" style={{ top: nowTop * ROW_PX }} aria-hidden>
+                <span className="pointer-events-none absolute inset-x-0 z-20 h-0.5 bg-brand-red" style={{ top: nowTop * ROW_PX }} aria-hidden>
                   <span className="absolute -top-1 -left-1 size-2.5 rounded-full bg-brand-red" />
                 </span>
               )}
@@ -90,9 +107,9 @@ export function AgendaWeek({
                     href={`/admin/reservas/${b.id}`}
                     title={`${b.name} · ${formatTimeLaPaz(b.startsAt)} – ${formatTimeLaPaz(b.endsAt)}`}
                     className={cn(
-                      "absolute inset-x-1 overflow-hidden rounded-lg border-l-[3px] px-2 py-1 text-xs",
+                      "absolute inset-x-1 z-10 overflow-hidden rounded-lg border-l-[3px] px-2 py-1 text-xs",
                       BLOCK_TONES[tone].block,
-                      tone === "cancelled" && "z-0 opacity-80",
+                      tone === "cancelled" && "opacity-80",
                     )}
                     style={{ top: Math.max(top, 0) + 2, height: Math.max(h - 4, 22) }}
                   >

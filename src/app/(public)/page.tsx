@@ -72,6 +72,22 @@ export default async function HomePage() {
           </Link>
         </section>
 
+        {court.photos.length > 0 && (
+          <section className="flex flex-col gap-3" aria-labelledby="photos-heading">
+            <h2 id="photos-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
+              La cancha
+            </h2>
+            <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+              {court.photos.map((url, i) => (
+                <li key={url} className="aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink-100 sm:w-[48%]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- photos uploaded by staff */}
+                  <img src={url} alt={`Foto ${i + 1} de ${court.name}`} loading="lazy" className="size-full object-cover" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="flex flex-col gap-3" aria-labelledby="location-heading">
           <h2 id="location-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
             Cómo llegar
