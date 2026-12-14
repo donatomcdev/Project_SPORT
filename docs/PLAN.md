@@ -76,9 +76,9 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 6 (SPEC RF-17 a RF-20). Asegúrate de cerrar las suscripciones Realtime al desmontar los componentes."
 
 ## Fase 7 · Reportes (≈ 3 días)
-- [ ] `/admin/reportes` con un filtro de fechas y agrupación diaria, semanal o mensual.
-- [ ] Ingresos (`report_income`, solo admin), Reservas vs. canceladas (`report_bookings_summary`) y Ocupación (`report_occupancy`, mapa de calor).
-- [ ] Gráficos con Recharts (gratuito); exportar con `exceljs` y `jspdf` + `jspdf-autotable`.
+- [x] `/admin/reportes` con un filtro de fechas y agrupación diaria, semanal o mensual.
+- [x] Ingresos (`report_income`, solo admin), Reservas vs. canceladas (`report_bookings_summary`) y Ocupación (`report_occupancy`, mapa de calor).
+- [x] Gráficos con Recharts (gratuito); exportar con `exceljs` y `jspdf` + `jspdf-autotable`.
 
 > **Prompt:** "Implementa la Fase 7 (SPEC RF-16). La pestaña Ingresos solo se renderiza para el admin. Los montos van en formato Bs y las fechas en hora de La Paz."
 
