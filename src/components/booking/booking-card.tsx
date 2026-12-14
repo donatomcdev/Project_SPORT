@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { CancelBookingDialog } from "@/components/booking/cancel-booking-dialog";
+import { SaveTicketButton } from "@/components/booking/save-ticket-button";
 import { StatusBadge } from "@/components/booking/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDuration } from "@/lib/booking/durations";
@@ -92,6 +93,7 @@ export function BookingCard({
               )}
             </div>
           </div>
+          {b.status === "confirmed" && <SaveTicketButton bookingId={b.id} code={b.code} />}
         </>
       )}
     </article>
