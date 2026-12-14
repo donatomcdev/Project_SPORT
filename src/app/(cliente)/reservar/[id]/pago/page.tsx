@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
+import { ArrowRight, CalendarX, CheckCircle2, ChevronLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,15 +6,18 @@ import { Suspense } from "react";
 
 import { BankCard, QrCard } from "@/components/booking/payment-info";
 import { PaymentFlow, ReleasedNotice } from "@/components/booking/payment-flow";
+import { SaveTicketButton } from "@/components/booking/save-ticket-button";
 import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 import { formatDuration } from "@/lib/booking/durations";
-import type { BookingSummary } from "@/lib/booking/status";
+import { paymentLine, type BookingSummary } from "@/lib/booking/status";
+import { directionsLink } from "@/lib/court";
 import { getMyBooking } from "@/lib/data/bookings";
-import { getCourtInfo } from "@/lib/data/court";
+import { getCourtInfo, type CourtInfo } from "@/lib/data/court";
 import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = { title: "Pagar adelanto" };
 
@@ -54,9 +57,9 @@ async function Payment({ params }: Pick<PageProps<"/reservar/[id]/pago">, "param
   const summary = <Summary booking={booking} />;
 
   if (booking.status === "cancelled") {
-    return booking.cancelReason === "expired" ? <ReleasedNotice /> : <Done booking={booking} cancelled />;
+    return booking.cancelReason === "expired" ? <ReleasedNotice /> : <Cancelled booking={booking} />;
   }
-  if (booking.status === "confirmed") return <Done booking={booking} />;
+  if (booking.status === "confirmed") return <Confirmed booking={booking} court={court} />;
 
   return (
     <PaymentFlow
@@ -66,6 +69,7 @@ async function Payment({ params }: Pick<PageProps<"/reservar/[id]/pago">, "param
       totalMinutes={court.pendingExpiryMinutes}
       serverNowMs={nowMs}
       summary={summary}
+      helpHref={waLink(court.whatsappPhone, `Hola, tengo problemas para pagar el adelanto de mi reserva ${booking.code} (${when(booking)}).`)}
     >
       <QrCard court={court} amount={booking.depositAmount} />
       <BankCard court={court} />
@@ -96,13 +100,55 @@ function Summary({ booking: b }: { booking: BookingSummary }) {
   );
 }
 
-function Done({ booking: b, cancelled }: { booking: BookingSummary; cancelled?: boolean }) {
+/** The peak of the flow: the booking is confirmed and the ticket is ready to share. */
+function Confirmed({ booking: b, court }: { booking: BookingSummary; court: CourtInfo }) {
+  const pay = paymentLine(b);
+  const directions = directionsLink(court.latitude, court.longitude);
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl bg-white px-5 pt-8 pb-5 shadow-card">
+      <div className="flex flex-col items-center gap-2 text-center">
+        <span className="flex size-14 items-center justify-center rounded-full bg-green-100">
+          <CheckCircle2 className="size-8 text-green-700" aria-hidden />
+        </span>
+        <h2 className="font-display text-[32px] leading-[1.05] text-ink-900">¡Reserva confirmada!</h2>
+        <p className="text-sm text-ink-700">{when(b)}</p>
+        <p className="text-xs text-ink-500">Código {b.code}</p>
+      </div>
+      <dl className="flex flex-col gap-2 rounded-xl bg-ink-100 px-4 py-3 text-sm">
+        <div className="flex justify-between gap-3">
+          <dt className="text-ink-500">Adelanto pagado</dt>
+          <dd className="font-semibold text-green-700">{formatBs(pay.paid)}</dd>
+        </div>
+        <div className="flex justify-between gap-3">
+          <dt className="text-ink-500">Saldo a pagar en la cancha</dt>
+          <dd className="font-semibold text-ink-900">{formatBs(pay.balance)}</dd>
+        </div>
+      </dl>
+      <SaveTicketButton bookingId={b.id} code={b.code} className="h-12" />
+      <div className="flex gap-2">
+        {directions && (
+          <a
+            href={directions}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "outline" }), "h-11 flex-1 rounded-full")}
+          >
+            <MapPin aria-hidden /> Cómo llegar
+          </a>
+        )}
+        <Link href="/mis-reservas" className={cn(buttonVariants({ variant: "outline" }), "h-11 flex-1 rounded-full")}>
+          Mis reservas
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Cancelled({ booking: b }: { booking: BookingSummary }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-10 text-center shadow-card">
-      <CheckCircle2 className={cn("size-12", cancelled ? "text-ink-300" : "text-green-700")} aria-hidden />
-      <h2 className="font-display text-2xl leading-[1.05] text-ink-900">
-        {cancelled ? "Reserva cancelada" : "Reserva confirmada"}
-      </h2>
+      <CalendarX className="size-12 text-ink-300" aria-hidden />
+      <h2 className="font-display text-2xl leading-[1.05] text-ink-900">Reserva cancelada</h2>
       <p className="text-sm text-ink-500">{when(b)} · Código {b.code}</p>
       <Link href="/mis-reservas" className={cn(buttonVariants({ size: "xl" }), "mt-2 w-full")}>
         Ver mis reservas <ArrowRight aria-hidden />

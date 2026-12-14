@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CalendarX } from "lucide-react";
+import { ArrowRight, CalendarX, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 
@@ -20,6 +20,7 @@ export function PaymentFlow({
   totalMinutes,
   serverNowMs,
   summary,
+  helpHref,
   children,
 }: {
   bookingId: string;
@@ -28,6 +29,8 @@ export function PaymentFlow({
   totalMinutes: number;
   serverNowMs: number;
   summary: React.ReactNode;
+  /** wa.me link with the booking code, or null without a court WhatsApp. */
+  helpHref: string | null;
   children: React.ReactNode;
 }) {
   const [expired, setExpired] = useState(expiresAt ? Date.parse(expiresAt) <= serverNowMs : false);
@@ -46,8 +49,21 @@ export function PaymentFlow({
         <h2 id="receipt-heading" className="font-display text-2xl leading-[1.05] text-ink-900">
           2 · Sube tu comprobante
         </h2>
-        <ReceiptUpload bookingId={bookingId} userId={userId} />
+        <ReceiptUpload bookingId={bookingId} userId={userId} redirectTo={`/reservar/${bookingId}/pago`} />
       </section>
+      {helpHref && (
+        <a
+          href={helpHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-center text-sm text-ink-700"
+        >
+          <MessageCircle className="size-4 shrink-0 text-green-700" aria-hidden />
+          <span>
+            ¿Problemas para pagar? <span className="font-semibold text-green-700 underline underline-offset-2">Escríbenos por WhatsApp</span>
+          </span>
+        </a>
+      )}
     </>
   );
 }
