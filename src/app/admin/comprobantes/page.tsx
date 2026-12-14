@@ -11,15 +11,19 @@ import { getReceipts } from "@/lib/data/admin";
 import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { LiveRefresh } from "@/components/live/live-refresh";
 
 export const metadata: Metadata = { title: "Comprobantes" };
 
 /** A3 · receipts inbox (RF-13). */
 export default function ReceiptsPage({ searchParams }: PageProps<"/admin/comprobantes">) {
   return (
-    <Suspense fallback={<div className="m-4 h-96 animate-pulse rounded-2xl bg-white" />}>
-      <Receipts searchParams={searchParams} />
-    </Suspense>
+    <>
+      <LiveRefresh />
+      <Suspense fallback={<div className="m-4 h-96 animate-pulse rounded-2xl bg-white" />}>
+        <Receipts searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }
 

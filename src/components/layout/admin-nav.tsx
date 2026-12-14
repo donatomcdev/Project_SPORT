@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useNotifications } from "@/components/notifications/notifications-provider";
 import { cn } from "@/lib/utils";
 
 import { BottomNav, isNavActive, type NavLink } from "./bottom-nav";
@@ -26,7 +27,8 @@ const REPORTS: NavLink = { href: "/admin/reportes", label: "Reportes", icon: Cha
 /** Desktop sidebar links (A1 · Agenda escritorio). Empleados only for the admin. */
 export function AdminSidebarNav({ isAdmin, pendingReceipts = 0 }: { isAdmin: boolean; pendingReceipts?: number }) {
   const pathname = usePathname();
-  const links = [AGENDA, { ...RECEIPTS, badge: pendingReceipts }, CUSTOMERS, ...(isAdmin ? [EMPLOYEES] : []), SETTINGS, REPORTS];
+  const live = useNotifications()?.pendingReceipts;
+  const links = [AGENDA, { ...RECEIPTS, badge: live ?? pendingReceipts }, CUSTOMERS, ...(isAdmin ? [EMPLOYEES] : []), SETTINGS, REPORTS];
 
   return (
     <ul className="flex flex-col gap-1">
@@ -60,9 +62,11 @@ export function AdminSidebarNav({ isAdmin, pendingReceipts = 0 }: { isAdmin: boo
 
 /** Phone bottom bar: Agenda · Comprobantes · Clientes · Más (SPEC §5). */
 export function AdminBottomNav({ pendingReceipts = 0 }: { pendingReceipts?: number }) {
+  // Live count from the notifications provider; the server count until it loads.
+  const live = useNotifications()?.pendingReceipts;
   const links: NavLink[] = [
     AGENDA,
-    { ...RECEIPTS, badge: pendingReceipts },
+    { ...RECEIPTS, badge: live ?? pendingReceipts },
     CUSTOMERS,
     {
       href: "/admin/mas",

@@ -23,6 +23,8 @@ import { getAgendaBookings } from "@/lib/data/admin";
 import { getCourtInfo } from "@/lib/data/court";
 import { formatLaPaz, fromLaPazLocal, toDateKeyLaPaz } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { LiveRefresh } from "@/components/live/live-refresh";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 export const metadata: Metadata = { title: "Agenda" };
 
@@ -71,6 +73,7 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
 
   return (
     <>
+      <LiveRefresh />
       <header className="flex flex-col gap-4 rounded-b-[28px] bg-pitch-900 px-4 pt-5 pb-4 text-white lg:rounded-none lg:bg-transparent lg:px-8 lg:pt-8 lg:pb-2 lg:text-pitch-900">
         <div className="flex items-center gap-3">
           <span className="lg:hidden">
@@ -88,6 +91,7 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
           >
             <Plus aria-hidden /> Reserva manual
           </Link>
+          <NotificationBell className="lg:hidden" />
         </div>
 
         <div className="flex flex-col gap-3 lg:flex-row-reverse lg:items-center lg:justify-end">

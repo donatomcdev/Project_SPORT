@@ -11,6 +11,7 @@ import { getMyBookings } from "@/lib/data/bookings";
 import { getCourtInfo } from "@/lib/data/court";
 import { formatTimeLaPaz } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 export const metadata: Metadata = { title: "Mis reservas" };
 
@@ -46,9 +47,12 @@ async function MyBookings({ searchParams }: Pick<PageProps<"/mis-reservas">, "se
   return (
     <>
       <header className="flex flex-col gap-4 rounded-b-3xl bg-white p-4">
-        <div className="flex flex-col">
-          <h1 className="font-display text-[32px] leading-none text-ink-900">Mis reservas</h1>
-          <p className="text-xs leading-[1.4] text-ink-500">{subtitle}</p>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col">
+            <h1 className="font-display text-[32px] leading-none text-ink-900">Mis reservas</h1>
+            <p className="text-xs leading-[1.4] text-ink-500">{subtitle}</p>
+          </div>
+          <NotificationBell tone="light" className="lg:hidden" />
         </div>
         <nav className="flex gap-1 rounded-full bg-ink-100 p-1" aria-label="Pestañas">
           <Tab href="/mis-reservas" active={!history}>Próximas</Tab>

@@ -68,10 +68,10 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 5 (SPEC RF-15, RN-03 a RN-06 y RN-16). Cada pestaña es un formulario independiente con Zod y un toast de confirmación."
 
 ## Fase 6 · Notificaciones (≈ 2 días)
-- [ ] `NotificationBell` con una suscripción Realtime a `notifications` (filtro `user_id=eq.{uid}`), contador y lista.
-- [ ] `mark_notifications_read`.
-- [ ] Contador en vivo de comprobantes pendientes en el menú admin.
-- [ ] Refresco en vivo de `SlotGrid` al cambiar `bookings` (o refetch al enfocar la página).
+- [x] `NotificationBell` con una suscripción Realtime a `notifications` (filtro `user_id=eq.{uid}`), contador y lista.
+- [x] `mark_notifications_read`.
+- [x] Contador en vivo de comprobantes pendientes en el menú admin.
+- [x] Refresco en vivo de `SlotGrid` al cambiar `bookings` (o refetch al enfocar la página).
 
 > **Prompt:** "Implementa la Fase 6 (SPEC RF-17 a RF-20). Asegúrate de cerrar las suscripciones Realtime al desmontar los componentes."
 

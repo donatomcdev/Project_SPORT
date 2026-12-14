@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { Avatar } from "@/components/profile/avatar";
 import { AvatarUpload } from "@/components/profile/avatar-upload";
 import { ProfileCard, ProfileRow, ProfileRowButton } from "@/components/profile/profile-row";
@@ -53,7 +54,7 @@ async function Profile() {
 
   return (
     <>
-      <PageHeader title="Mi perfil">
+      <PageHeader title="Mi perfil" actions={<NotificationBell className="lg:hidden" />}>
         <div className="flex flex-col items-center gap-4">
           <Avatar
             url={session.avatarUrl}

@@ -1,4 +1,5 @@
 import { Logo } from "@/components/brand/logo";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 /** Staff page header with an optional row below (tabs, search): dark on phones. */
 export function AdminPageHeader({
@@ -16,10 +17,11 @@ export function AdminPageHeader({
         <span className="lg:hidden">
           <Logo width={32} />
         </span>
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-1 flex-col gap-0.5">
           <h1 className="font-display text-[32px] leading-none">{title}</h1>
           <p className="text-xs leading-[1.4] text-green-100 lg:text-sm lg:text-ink-500">{subtitle ?? "Panel del personal"}</p>
         </div>
+        <NotificationBell className="lg:hidden" />
       </div>
       {children}
     </header>

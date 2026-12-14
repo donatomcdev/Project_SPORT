@@ -6,6 +6,8 @@ import { AlertTriangle } from "lucide-react";
 
 import { BookingPicker } from "@/components/booking/booking-picker";
 import { DayStrip } from "@/components/booking/day-strip";
+import { LiveRefresh } from "@/components/live/live-refresh";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { buttonVariants } from "@/components/ui/button";
 import { requireCompleteProfile } from "@/lib/auth/session";
 import { bookingDays, dayHeading, monthLabel } from "@/lib/booking/days";
@@ -21,9 +23,12 @@ export const metadata: Metadata = { title: "Reservar" };
 export default function ReservePage({ searchParams }: PageProps<"/reservar">) {
   return (
     <>
-      <header className="flex flex-col gap-0.5 px-4 pt-5 pb-4">
-        <h1 className="font-display text-[32px] leading-none text-ink-900">Reservar</h1>
-        <p className="text-xs leading-[1.4] text-ink-500">Vico&apos;s Sport · Cancha de futsal</p>
+      <header className="flex items-center justify-between gap-3 px-4 pt-5 pb-4">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="font-display text-[32px] leading-none text-ink-900">Reservar</h1>
+          <p className="text-xs leading-[1.4] text-ink-500">Vico&apos;s Sport · Cancha de futsal</p>
+        </div>
+        <NotificationBell tone="light" className="lg:hidden" />
       </header>
       <Suspense fallback={<ReserveSkeleton />}>
         <ReserveContent searchParams={searchParams} />
@@ -51,6 +56,7 @@ async function ReserveContent({ searchParams }: Pick<PageProps<"/reservar">, "se
 
   return (
     <div className="flex flex-col gap-5">
+      <LiveRefresh />
       <div className="-mt-1 rounded-b-[28px] bg-white pb-4 shadow-card">
         <DayStrip days={days} selectedKey={selected.key} monthLabel={monthLabel(selected.key)} />
       </div>

@@ -58,14 +58,25 @@ export function BookingPicker({
     PERIODS.find(hasFree) ?? PERIODS.find((p) => periodSlots[p].length > 0) ?? "morning";
 
   const [period, setPeriod] = useState<Period>(initialPeriod);
-  const [startIndex, setStartIndex] = useState<number | null>(null);
+  // The chosen start is kept by time, not by index, so it survives a live
+  // refresh of `slots` (LiveRefresh). If someone else takes it meanwhile, the
+  // selection is dropped and the customer is told.
+  const [selectedStart, setSelectedStart] = useState<string | null>(null);
   const [duration, setDuration] = useState<number | null>(null);
   const [price, setPrice] = useState<BookingPrice | null>(null);
   const [priceError, setPriceError] = useState<string | null>(null);
   const [quoting, startQuote] = useTransition();
   const [reserving, startReserve] = useTransition();
 
-  const durations = startIndex === null ? [] : validDurations(slots, startIndex, durationOptions);
+  const rawIndex = selectedStart === null ? -1 : slots.findIndex((s) => s.start === selectedStart);
+  const rawDurations = rawIndex < 0 ? [] : validDurations(slots, rawIndex, durationOptions);
+  const selectionLost = selectedStart !== null && (duration === null || !rawDurations.includes(duration));
+  const startIndex = rawIndex >= 0 && !selectionLost ? rawIndex : null;
+  const durations = startIndex === null ? [] : rawDurations;
+
+  useEffect(() => {
+    if (selectionLost) toast.warning("Ese horario acaba de ser reservado. Elige otro.");
+  }, [selectionLost]);
   const selectedBlocks = startIndex !== null && duration ? duration / slotMinutes : 0;
   const isSelected = (i: number) =>
     startIndex !== null && i >= startIndex && i < startIndex + selectedBlocks;
@@ -92,7 +103,7 @@ export function BookingPicker({
     const options = validDurations(slots, i, durationOptions);
     if (options.length === 0) return;
     setPrice(null);
-    setStartIndex(i);
+    setSelectedStart(slots[i].start);
     setDuration(options[0]);
   }
 
@@ -107,7 +118,7 @@ export function BookingPicker({
       const result = await reserveBooking(start, end);
       if (result.error !== null) {
         toast.error(result.error);
-        setStartIndex(null);
+        setSelectedStart(null);
         setDuration(null);
         setPrice(null);
         router.refresh();
