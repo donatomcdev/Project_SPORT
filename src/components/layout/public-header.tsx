@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Avatar } from "@/components/profile/avatar";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { homeForRole } from "@/lib/auth/paths";
 import { getSessionProfile } from "@/lib/auth/session";
@@ -18,7 +19,8 @@ async function AccountLink() {
     );
   }
   return (
-    <Link href={homeForRole(session.role)} className={pillClass}>
+    <Link href={homeForRole(session.role)} className={`${pillClass} gap-2 pl-1.5`}>
+      <Avatar url={session.avatarUrl} name={session.fullName} email={session.email} className="size-8 bg-brand-red text-xs font-semibold text-white" />
       {session.role === "customer" ? "Mi cuenta" : "Panel"}
     </Link>
   );

@@ -8,6 +8,7 @@ import { BookingActions } from "@/components/admin/booking-actions";
 import { ReceiptPreview } from "@/components/admin/receipt-preview";
 import { ReceiptReviewButtons } from "@/components/admin/receipt-review";
 import { WhatsAppMenu } from "@/components/admin/whatsapp-menu";
+import { Avatar } from "@/components/profile/avatar";
 import { StatusBadge } from "@/components/booking/status-badge";
 import { eventLabel } from "@/lib/admin/events";
 import { requireStaff } from "@/lib/auth/session";
@@ -16,7 +17,6 @@ import { cancelReasonLabel, paymentLine, statusBadges } from "@/lib/booking/stat
 import { getBookingDetail } from "@/lib/data/admin";
 import { getCourtInfo } from "@/lib/data/court";
 import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
-import { initials } from "@/lib/initials";
 import { formatBs } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
@@ -61,9 +61,7 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
         <div className="flex flex-col gap-3">
           <Card>
             <div className="flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pitch-900 font-semibold text-fire-yellow">
-                {initials(b.name)}
-              </span>
+              <Avatar url={b.customer?.avatar_url} name={b.name} className="size-12 bg-pitch-900 font-semibold text-fire-yellow" />
               <div className="flex min-w-0 flex-col">
                 <span className="truncate text-[17px] font-semibold text-ink-900">{b.name}</span>
                 <span className="text-xs text-ink-500">

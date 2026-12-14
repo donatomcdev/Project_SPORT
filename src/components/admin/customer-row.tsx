@@ -1,8 +1,8 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
+import { Avatar } from "@/components/profile/avatar";
 import type { CustomerItem } from "@/lib/data/admin";
-import { initials } from "@/lib/initials";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
@@ -36,14 +36,11 @@ export function CustomerRow({ c, threshold }: { c: CustomerItem; threshold: numb
     </span>
   );
   const avatar = (
-    <span
-      className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
-        c.isBlocked ? "bg-red-50 text-state-noshow" : "bg-green-50 text-green-700",
-      )}
-    >
-      {initials(name)}
-    </span>
+    <Avatar
+      url={c.avatarUrl}
+      name={name}
+      className={cn("size-11 text-sm font-semibold", c.isBlocked ? "bg-red-50 text-state-noshow" : "bg-green-50 text-green-700")}
+    />
   );
 
   if (c.isBlocked) {

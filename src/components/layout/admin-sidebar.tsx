@@ -1,9 +1,10 @@
 import { LogOut } from "lucide-react";
 
+import { Avatar } from "@/components/profile/avatar";
+
 import { signOut } from "@/lib/actions/auth";
 import { requireStaff } from "@/lib/auth/session";
 import { countPendingReceipts } from "@/lib/data/admin";
-import { initials } from "@/lib/initials";
 
 import { AdminBottomNav, AdminSidebarNav } from "./admin-nav";
 
@@ -19,9 +20,7 @@ export async function AdminSidebarContent() {
         <AdminSidebarNav isAdmin={session.role === "admin"} pendingReceipts={pendingReceipts} />
       </nav>
       <div className="flex items-center gap-3 rounded-2xl bg-pitch-800 p-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-red text-sm font-semibold text-white">
-          {initials(session.fullName, session.email)}
-        </span>
+        <Avatar url={session.avatarUrl} name={session.fullName} email={session.email} className="size-9 bg-brand-red text-sm font-semibold text-white" />
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-sm font-semibold text-white">{session.fullName || session.email}</span>
           <span className="text-xs text-green-100">{ROLE_LABEL[session.role]}</span>

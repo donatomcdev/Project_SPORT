@@ -14,6 +14,8 @@ export type SessionProfile = {
   provider: string;
   fullName: string;
   phone: string | null;
+  /** Google photo or uploaded photo; null shows the initials. */
+  avatarUrl: string | null;
   role: Role;
   noShowCount: number;
   isBlocked: boolean;
@@ -34,7 +36,7 @@ export const getSessionProfile = cache(async (): Promise<SessionProfile | null> 
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, phone, role, no_show_count, is_blocked, created_at")
+    .select("full_name, phone, avatar_url, role, no_show_count, is_blocked, created_at")
     .eq("id", claims.sub)
     .maybeSingle();
   if (!profile) return null;
@@ -47,6 +49,7 @@ export const getSessionProfile = cache(async (): Promise<SessionProfile | null> 
     provider: appMetadata.provider ?? "email",
     fullName: profile.full_name,
     phone: profile.phone,
+    avatarUrl: profile.avatar_url,
     role: profile.role,
     noShowCount: profile.no_show_count,
     isBlocked: profile.is_blocked,

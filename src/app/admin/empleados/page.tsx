@@ -5,9 +5,9 @@ import { Suspense } from "react";
 import { AdminPageHeader } from "@/components/admin/admin-header";
 import { EmployeeRoleButton } from "@/components/admin/customer-actions";
 import { LiveSearch } from "@/components/admin/live-search";
+import { Avatar } from "@/components/profile/avatar";
 import { requireAdmin } from "@/lib/auth/session";
 import { searchProfiles } from "@/lib/data/admin";
-import { initials } from "@/lib/initials";
 import { formatPhone } from "@/lib/phone";
 
 export const metadata: Metadata = { title: "Empleados" };
@@ -44,9 +44,7 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
               const name = p.fullName || "Sin nombre";
               return (
                 <li key={p.id} className="flex items-center gap-3 py-2.5">
-                  <span className={`flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${p.role === "admin" ? "bg-brand-red text-white" : "bg-pitch-900 text-fire-yellow"}`}>
-                    {initials(name)}
-                  </span>
+                  <Avatar url={p.avatarUrl} name={name} className={`size-11 text-sm font-semibold ${p.role === "admin" ? "bg-brand-red text-white" : "bg-pitch-900 text-fire-yellow"}`} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-[15px] font-semibold text-ink-900">{name}{me && " (tú)"}</span>
                     <span className="text-xs text-ink-500">{p.phone ? formatPhone(p.phone) : "Sin celular"}</span>
@@ -75,9 +73,7 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
               {found.map((p) => (
                 <li key={p.id} className="flex flex-col gap-3 rounded-xl bg-green-50 p-3">
                   <span className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-white text-sm font-semibold text-green-700">
-                      {initials(p.fullName)}
-                    </span>
+                    <Avatar url={p.avatarUrl} name={p.fullName} className="size-10 bg-white text-sm font-semibold text-green-700" />
                     <span className="flex flex-col">
                       <span className="text-sm font-semibold text-ink-900">{p.fullName || "Sin nombre"}</span>
                       <span className="text-xs text-ink-500">Cliente · {p.bookings} reservas</span>

@@ -296,6 +296,7 @@ export type Database = {
         Row: ProfileRow
         ComputedFields: never
         Insert: {
+          avatar_url?: string | null
           blocked_at?: string | null
           created_at?: string
           full_name?: string
@@ -307,6 +308,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          avatar_url?: string | null
           blocked_at?: string | null
           created_at?: string
           full_name?: string
@@ -744,6 +746,7 @@ type BookingRow = {
 }
 
 type ProfileRow = {
+  avatar_url: string | null
   blocked_at: string | null
   created_at: string
   full_name: string

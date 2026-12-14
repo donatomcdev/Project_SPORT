@@ -5,10 +5,10 @@ import { Suspense } from "react";
 import { AdminPageHeader } from "@/components/admin/admin-header";
 import { ReceiptPreview } from "@/components/admin/receipt-preview";
 import { ReceiptReviewButtons } from "@/components/admin/receipt-review";
+import { Avatar } from "@/components/profile/avatar";
 import { requireStaff } from "@/lib/auth/session";
 import { getReceipts } from "@/lib/data/admin";
 import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
-import { initials } from "@/lib/initials";
 import { formatBs } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -60,9 +60,7 @@ async function Receipts({ searchParams }: Pick<PageProps<"/admin/comprobantes">,
         {list.map((r) => (
           <article key={r.id} className="flex flex-col gap-3.5 rounded-2xl bg-white p-4 shadow-card">
             <div className="flex items-center gap-3">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-state-review">
-                {initials(r.name)}
-              </span>
+              <Avatar url={r.avatarUrl} name={r.name} className="size-11 bg-blue-100 text-sm font-semibold text-state-review" />
               <Link href={`/admin/reservas/${r.id}`} className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-[15px] font-semibold text-ink-900">{r.name}</span>
                 <span className="text-xs text-ink-500 capitalize">

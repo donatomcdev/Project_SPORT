@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { Avatar } from "@/components/profile/avatar";
+import { AvatarUpload } from "@/components/profile/avatar-upload";
 import { ProfileCard, ProfileRow, ProfileRowButton } from "@/components/profile/profile-row";
 import { signOut } from "@/lib/actions/auth";
 import { isStaffRole } from "@/lib/auth/paths";
 import { requireCompleteProfile, type SessionProfile } from "@/lib/auth/session";
 import { formatLaPaz } from "@/lib/dates";
-import { initials } from "@/lib/initials";
 import { formatPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -54,9 +55,13 @@ async function Profile() {
     <>
       <PageHeader title="Mi perfil">
         <div className="flex flex-col items-center gap-4">
-          <span className="flex size-20 items-center justify-center rounded-full border-3 border-fire-yellow bg-brand-red font-display text-[32px] leading-none">
-            {initials(session.fullName, session.email)}
-          </span>
+          <Avatar
+            url={session.avatarUrl}
+            name={session.fullName}
+            email={session.email}
+            className="size-20 border-3 border-fire-yellow bg-brand-red font-display text-[32px] leading-none"
+          />
+          <AvatarUpload userId={session.id} hasPhoto={Boolean(session.avatarUrl)} />
           <div className="flex flex-col items-center gap-0.5 text-center">
             <p className="text-base leading-[1.35] font-semibold">{session.fullName || "Sin nombre"}</p>
             <p className="text-xs leading-[1.4] text-green-100">

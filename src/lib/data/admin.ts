@@ -9,12 +9,13 @@ import { createClient } from "@/lib/supabase/server";
  * also calls requireStaff()/requireAdmin() before using these functions.
  */
 
-const CUSTOMER = "customer:profiles!bookings_customer_id_fkey(id, full_name, phone, no_show_count, is_blocked)";
+const CUSTOMER = "customer:profiles!bookings_customer_id_fkey(id, full_name, phone, avatar_url, no_show_count, is_blocked)";
 
 type CustomerEmbed = {
   id: string;
   full_name: string;
   phone: string | null;
+  avatar_url: string | null;
   no_show_count: number;
   is_blocked: boolean;
 } | null;
@@ -144,6 +145,7 @@ export type ReceiptItem = {
   startsAt: string;
   endsAt: string;
   name: string;
+  avatarUrl: string | null;
   depositAmount: number;
   uploadedAt: string | null;
   review: BookingSummary["receiptReview"];
@@ -176,6 +178,7 @@ export async function getReceipts(reviewed: boolean): Promise<ReceiptItem[]> {
     startsAt: new Date(r.starts_at).toISOString(),
     endsAt: new Date(r.ends_at).toISOString(),
     name: displayName(r.customer as CustomerEmbed, r.guest_name),
+    avatarUrl: (r.customer as CustomerEmbed)?.avatar_url ?? null,
     depositAmount: Number(r.deposit_amount),
     uploadedAt: r.receipt_uploaded_at,
     review: r.receipt_review,
@@ -188,6 +191,7 @@ export type CustomerItem = {
   id: string;
   fullName: string;
   phone: string | null;
+  avatarUrl: string | null;
   role: "admin" | "employee" | "customer";
   noShowCount: number;
   isBlocked: boolean;
@@ -204,7 +208,7 @@ export async function searchProfiles(opts: {
   const supabase = await createClient();
   let q = supabase
     .from("profiles")
-    .select("id, full_name, phone, role, no_show_count, is_blocked, bookings:bookings!bookings_customer_id_fkey(count)")
+    .select("id, full_name, phone, avatar_url, role, no_show_count, is_blocked, bookings:bookings!bookings_customer_id_fkey(count)")
     .in("role", opts.roles ?? ["customer"])
     .order("is_blocked", { ascending: false })
     .order("full_name")
@@ -224,6 +228,7 @@ export async function searchProfiles(opts: {
     id: p.id,
     fullName: p.full_name,
     phone: p.phone,
+    avatarUrl: p.avatar_url,
     role: p.role,
     noShowCount: p.no_show_count,
     isBlocked: p.is_blocked,
@@ -270,7 +275,7 @@ export async function getCustomer(id: string): Promise<CustomerItem | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("profiles")
-    .select("id, full_name, phone, role, no_show_count, is_blocked, bookings:bookings!bookings_customer_id_fkey(count)")
+    .select("id, full_name, phone, avatar_url, role, no_show_count, is_blocked, bookings:bookings!bookings_customer_id_fkey(count)")
     .eq("id", id)
     .maybeSingle();
   if (!data) return null;
@@ -278,6 +283,7 @@ export async function getCustomer(id: string): Promise<CustomerItem | null> {
     id: data.id,
     fullName: data.full_name,
     phone: data.phone,
+    avatarUrl: data.avatar_url,
     role: data.role,
     noShowCount: data.no_show_count,
     isBlocked: data.is_blocked,

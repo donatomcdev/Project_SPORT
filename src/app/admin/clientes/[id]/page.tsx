@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { BackHeader } from "@/components/admin/back-header";
 import { BlockButton } from "@/components/admin/customer-actions";
+import { Avatar } from "@/components/profile/avatar";
 import { NoShowDots } from "@/components/admin/customer-row";
 import { BLOCK_TONES } from "@/components/admin/tones";
 import { agendaTone, TONE_LABELS } from "@/lib/admin/agenda";
@@ -40,6 +41,7 @@ async function Customer({ params }: Pick<PageProps<"/admin/clientes/[id]">, "par
       <BackHeader href="/admin/clientes" title={name} />
       <div className="flex flex-col gap-3 px-4 pt-4 lg:max-w-2xl lg:px-8">
         <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-card">
+          <Avatar url={c.avatarUrl} name={name} className="size-16 self-center bg-green-50 text-xl font-semibold text-green-700" />
           <dl className="flex flex-col gap-2.5 text-sm">
             <div className="flex justify-between">
               <dt className="text-ink-700">Celular</dt>
