@@ -83,10 +83,10 @@ Cada fase trae un **prompt sugerido** para pegar en Claude Code.
 > **Prompt:** "Implementa la Fase 7 (SPEC RF-16). La pestaña Ingresos solo se renderiza para el admin. Los montos van en formato Bs y las fechas en hora de La Paz."
 
 ## Fase 8 · Calidad y despliegue (≈ 2 días)
-- [ ] Tests E2E con Playwright de los 6 criterios de aceptación de SPEC §8.
-- [ ] Revisión de seguridad: Supabase Advisors (security y performance) y RLS probadas con dos usuarios.
-- [ ] Lighthouse móvil ≥ 90 (Performance y Accesibilidad).
-- [ ] Desplegar en Vercel, configurar las URLs de Auth y Google OAuth para producción, y crear el primer admin.
+- [x] Tests E2E con Playwright de los 6 criterios de aceptación de SPEC §8.
+- [x] Revisión de seguridad: Supabase Advisors (security y performance) y RLS probadas con dos usuarios.
+- [x] Lighthouse móvil ≥ 90 (Performance y Accesibilidad).
+- [x] Desplegar en Vercel, configurar las URLs de Auth y Google OAuth para producción, y crear el primer admin.
 - [ ] Cargar los datos reales: horarios, tarifas, QR, fotos y reglas.
 
 > **Prompt:** "Ejecuta la Fase 8. Escribe los tests E2E de SPEC §8 y luego guíame paso a paso con el despliegue en Vercel y la configuración de Google OAuth en producción."
