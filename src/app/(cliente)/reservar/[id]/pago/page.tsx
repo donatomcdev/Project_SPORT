@@ -1,5 +1,4 @@
 import { ArrowRight, CalendarX, CheckCircle2, ChevronLeft, MapPin } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -18,8 +17,6 @@ import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/whatsapp";
-
-export const metadata: Metadata = { title: "Pagar adelanto" };
 
 /** C2 · Pago del adelanto (RF-07, RF-08, RN-08 a RN-10). */
 export default function PaymentPage({ params }: PageProps<"/reservar/[id]/pago">) {

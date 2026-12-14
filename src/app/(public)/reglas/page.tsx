@@ -8,7 +8,6 @@ import { getCourtInfo } from "@/lib/data/court";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Reglas",
   description: "Reglas de uso, cancelación e inasistencias de la cancha.",
 };
 

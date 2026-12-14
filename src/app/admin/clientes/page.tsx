@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -9,8 +8,6 @@ import { requireStaff } from "@/lib/auth/session";
 import { countCustomers, searchProfiles } from "@/lib/data/admin";
 import { getCourtInfo } from "@/lib/data/court";
 import { cn } from "@/lib/utils";
-
-export const metadata: Metadata = { title: "Clientes" };
 
 type Filter = "todos" | "faltas" | "bloqueados";
 

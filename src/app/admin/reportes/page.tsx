@@ -1,5 +1,4 @@
 import { Lock } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -21,8 +20,6 @@ import { GROUP_LABELS, parseGroup, parseRange, previousRange, rangeLabel } from 
 import { getBookingsSummary, getIncomeReport, getOccupancyReport } from "@/lib/rpc/reports";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
-
-export const metadata: Metadata = { title: "Reportes" };
 
 type Tab = "ingresos" | "reservas" | "ocupacion";
 const TAB_LABELS: Record<Tab, string> = { ingresos: "Ingresos", reservas: "Reservas", ocupacion: "Ocupación" };

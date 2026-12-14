@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -12,8 +11,6 @@ import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { LiveRefresh } from "@/components/live/live-refresh";
-
-export const metadata: Metadata = { title: "Comprobantes" };
 
 /** A3 · receipts inbox (RF-13). */
 export default function ReceiptsPage({ searchParams }: PageProps<"/admin/comprobantes">) {

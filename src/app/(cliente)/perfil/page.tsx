@@ -1,5 +1,4 @@
 import { AlertTriangle, Check, History, LayoutDashboard, Lock, LogOut, Mail, Phone, User } from "lucide-react";
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
@@ -14,8 +13,6 @@ import { formatLaPaz } from "@/lib/dates";
 import { formatPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
-
-export const metadata: Metadata = { title: "Mi perfil" };
 
 export default function ProfilePage() {
   return (

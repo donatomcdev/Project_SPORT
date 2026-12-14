@@ -24,13 +24,10 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Vico's Sport · Reservas de cancha de futsal",
-    template: "%s · Vico's Sport",
-  },
+  // Every page shows just the brand in the browser tab (no per-page titles).
+  title: "Vico's Sport",
   description:
     "Reserva tu horario en la cancha de futsal Vico's Sport en pocos pasos.",
-  icons: { icon: "/brand/logo.png", apple: "/brand/logo.png" },
 };
 
 export const viewport: Viewport = {

@@ -1,5 +1,4 @@
 import { CalendarCheck, CircleCheck, CircleX, FileUp, Phone, Wallet } from "lucide-react";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -20,8 +19,6 @@ import { formatLaPaz, formatTimeLaPaz } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
-
-export const metadata: Metadata = { title: "Detalle de reserva" };
 
 const SOURCE_LABELS = { online: "Reserva online", manual: "Reserva manual", recurring: "Reserva fija" } as const;
 

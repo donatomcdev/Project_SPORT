@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { BackHeader } from "@/components/admin/back-header";
@@ -6,8 +5,6 @@ import { ManualBookingForm } from "@/components/admin/manual-booking-form";
 import { parseDateKey } from "@/lib/admin/agenda";
 import { requireStaff } from "@/lib/auth/session";
 import { getCourtInfo } from "@/lib/data/court";
-
-export const metadata: Metadata = { title: "Reserva manual" };
 
 /** RF-11 · manual booking from the agenda (RN-17: confirmed right away). */
 export default function NewManualBookingPage({ searchParams }: PageProps<"/admin/reservas/nueva">) {

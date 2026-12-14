@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -7,8 +6,6 @@ import { ProfileForm } from "@/components/profile/profile-form";
 import { homeForRole, safeNextPath } from "@/lib/auth/paths";
 import { requireUser } from "@/lib/auth/session";
 import { formatLocalPhone } from "@/lib/phone";
-
-export const metadata: Metadata = { title: "Completa tu perfil" };
 
 /** C5 · Completar perfil: forced when a customer has no phone (RN-18, RF-03). */
 export default function CompleteProfilePage({ searchParams }: PageProps<"/perfil/completar">) {

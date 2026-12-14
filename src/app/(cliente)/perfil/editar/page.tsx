@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { FormSkeleton } from "@/components/auth/form-skeleton";
@@ -6,8 +5,6 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { requireUser } from "@/lib/auth/session";
 import { formatLocalPhone } from "@/lib/phone";
-
-export const metadata: Metadata = { title: "Editar perfil" };
 
 export default function EditProfilePage() {
   return (

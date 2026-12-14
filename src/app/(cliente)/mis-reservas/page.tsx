@@ -1,5 +1,4 @@
 import { ArrowRight, CalendarX, Timer } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -12,8 +11,6 @@ import { getCourtInfo } from "@/lib/data/court";
 import { formatTimeLaPaz } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { NotificationBell } from "@/components/notifications/notification-bell";
-
-export const metadata: Metadata = { title: "Mis reservas" };
 
 /** C3 · Mis reservas: Próximas / Historial (RF-09). */
 export default function MyBookingsPage({ searchParams }: PageProps<"/mis-reservas">) {

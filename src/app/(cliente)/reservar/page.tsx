@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -16,8 +15,6 @@ import { getAvailability } from "@/lib/rpc/bookings";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/whatsapp";
-
-export const metadata: Metadata = { title: "Reservar" };
 
 /** C1 · Reservar: day strip → slots → duration → summary → confirm. */
 export default function ReservePage({ searchParams }: PageProps<"/reservar">) {

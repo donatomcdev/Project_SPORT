@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -19,8 +18,6 @@ import {
 } from "@/lib/data/settings-admin";
 import { toDateKeyLaPaz } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-
-export const metadata: Metadata = { title: "Configuración" };
 
 const TABS = [
   ["horarios", "Horarios"],

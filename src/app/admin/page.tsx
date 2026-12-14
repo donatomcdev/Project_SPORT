@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Plus } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -25,8 +24,6 @@ import { formatLaPaz, fromLaPazLocal, toDateKeyLaPaz } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { LiveRefresh } from "@/components/live/live-refresh";
 import { NotificationBell } from "@/components/notifications/notification-bell";
-
-export const metadata: Metadata = { title: "Agenda" };
 
 /** A1 · Agenda: day list (phone) and week grid (days × hours), RF-10. */
 export default function AdminAgendaPage({ searchParams }: PageProps<"/admin">) {

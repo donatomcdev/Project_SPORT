@@ -1,5 +1,4 @@
 import { LogOut, User } from "lucide-react";
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AdminMoreLinks } from "@/components/layout/admin-nav";
@@ -7,8 +6,6 @@ import { AdminPageHeader } from "@/components/layout/admin-page";
 import { ProfileCard, ProfileRow, ProfileRowButton } from "@/components/profile/profile-row";
 import { signOut } from "@/lib/actions/auth";
 import { requireStaff } from "@/lib/auth/session";
-
-export const metadata: Metadata = { title: "Más opciones" };
 
 /** "Más" tab of the phone bottom bar: the sections that do not fit in it. */
 export default function AdminMorePage() {
