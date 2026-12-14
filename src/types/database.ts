@@ -447,7 +447,7 @@ export type Database = {
           payment_qr_path: string | null
           pending_expiry_minutes: number
           photos: string[]
-          reminder_hours_before: number
+          reminder_minutes_before: number
           rules_text: string | null
           slot_minutes: number
           timezone: string
@@ -473,7 +473,7 @@ export type Database = {
           payment_qr_path?: string | null
           pending_expiry_minutes?: number
           photos?: string[]
-          reminder_hours_before?: number
+          reminder_minutes_before?: number
           rules_text?: string | null
           slot_minutes?: number
           timezone?: string
@@ -498,7 +498,7 @@ export type Database = {
           payment_qr_path?: string | null
           pending_expiry_minutes?: number
           photos?: string[]
-          reminder_hours_before?: number
+          reminder_minutes_before?: number
           rules_text?: string | null
           slot_minutes?: number
           timezone?: string
@@ -556,6 +556,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      fmt_lead_time: { Args: { p_minutes: number }; Returns: string }
       fmt_local: { Args: { p_ts: string }; Returns: string }
       generate_recurring_bookings: {
         Args: Record<PropertyKey, never>

@@ -335,7 +335,7 @@ const paramsSchema = z.object({
   pendingExpiryMinutes: z.coerce.number().int().min(1).max(1440),
   freeCancelHours: z.coerce.number().int().min(0).max(168),
   noShowBlockThreshold: z.coerce.number().int().min(1).max(20),
-  reminderHoursBefore: z.coerce.number().int().min(0).max(72),
+  reminderMinutesBefore: z.coerce.number().int().min(0, "Mínimo 0 minutos").max(4320, "Máximo 4320 minutos (3 días)"),
 });
 
 export async function saveParams(input: z.input<typeof paramsSchema>): Promise<Result> {
@@ -353,7 +353,7 @@ export async function saveParams(input: z.input<typeof paramsSchema>): Promise<R
       pending_expiry_minutes: p.pendingExpiryMinutes,
       free_cancel_hours: p.freeCancelHours,
       no_show_block_threshold: p.noShowBlockThreshold,
-      reminder_hours_before: p.reminderHoursBefore,
+      reminder_minutes_before: p.reminderMinutesBefore,
     })
     .eq("id", 1);
   if (error) return fail(dbError(error.message));

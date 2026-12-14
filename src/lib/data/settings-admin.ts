@@ -23,7 +23,7 @@ export type AdminSettings = {
   pendingExpiryMinutes: number;
   freeCancelHours: number;
   noShowBlockThreshold: number;
-  reminderHoursBefore: number;
+  reminderMinutesBefore: number;
 };
 
 export async function getAdminSettings(): Promise<AdminSettings> {
@@ -49,7 +49,7 @@ export async function getAdminSettings(): Promise<AdminSettings> {
     pendingExpiryMinutes: s.pending_expiry_minutes,
     freeCancelHours: s.free_cancel_hours,
     noShowBlockThreshold: s.no_show_block_threshold,
-    reminderHoursBefore: s.reminder_hours_before,
+    reminderMinutesBefore: s.reminder_minutes_before,
   };
 }
 

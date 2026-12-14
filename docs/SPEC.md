@@ -81,7 +81,7 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
   - Promociones (crear, activar o desactivar).
   - Reservas fijas (crear, pausar o finalizar; genera las reservas al guardar).
   - Información de la cancha: nombre, dirección, mapa, WhatsApp, reglas, fotos, QR de pago y datos bancarios.
-  - Parámetros: adelanto %, minutos para expirar, horas de cancelación gratis, umbral de inasistencias, horas del recordatorio y anticipación máxima.
+  - Parámetros: adelanto %, minutos para expirar, horas de cancelación gratis, umbral de inasistencias, minutos del recordatorio y anticipación máxima.
 - **RF-16** **Reportes** con filtro de fechas y agrupación diaria, semanal o mensual:
   - Ingresos (solo el admin): cobrado, adelantos retenidos, devoluciones y neto.
   - Reservas vs. canceladas: totales y desglose por motivo, cancelaciones tardías, inasistencias y horas reservadas.
@@ -90,7 +90,7 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
 
 ### 4.4 Notificaciones
 - **RF-17** **Campanita in-app** en tiempo real (Supabase Realtime), con un contador de no leídas y la opción de marcarlas como leídas.
-- **RF-18** El **cliente** recibe: confirmación de la reserva, pago validado o rechazado, reserva expirada, reserva cancelada por el personal, **recordatorio antes del turno** (1 h por defecto, configurable en Parámetros), y cuenta bloqueada o desbloqueada.
+- **RF-18** El **cliente** recibe: confirmación de la reserva, pago validado o rechazado, reserva expirada, reserva cancelada por el personal, **recordatorio antes del turno** (60 minutos por defecto, configurable en minutos en Parámetros), y cuenta bloqueada o desbloqueada.
 - **RF-19** El **personal** recibe: nueva reserva, recordatorio de cada reserva confirmada (el mismo tiempo antes que el cliente, también las de invitados), **nuevo comprobante por validar**, cancelación por un cliente y cliente bloqueado.
 - **RF-20** **WhatsApp manual:** en el detalle de una reserva, botones que abren `https://wa.me/<celular>?text=<mensaje>` con plantillas (confirmación, recordatorio y rechazo de comprobante). Sin costo, porque lo envía el personal.
 
