@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+
+import { AlertTriangle } from "lucide-react";
 
 import { BookingPicker } from "@/components/booking/booking-picker";
 import { DayStrip } from "@/components/booking/day-strip";
+import { buttonVariants } from "@/components/ui/button";
 import { requireCompleteProfile } from "@/lib/auth/session";
 import { bookingDays, dayHeading, monthLabel } from "@/lib/booking/days";
 import { getCourtInfo } from "@/lib/data/court";
 import { getAvailability } from "@/lib/rpc/bookings";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
+import { waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = { title: "Reservar" };
 
@@ -27,8 +33,11 @@ export default function ReservePage({ searchParams }: PageProps<"/reservar">) {
 }
 
 async function ReserveContent({ searchParams }: Pick<PageProps<"/reservar">, "searchParams">) {
-  await requireCompleteProfile("/reservar");
+  const session = await requireCompleteProfile("/reservar");
   const [{ dia }, court] = await Promise.all([searchParams, getCourtInfo()]);
+
+  // RN: a blocked customer can't book online (create_booking also rejects it).
+  if (session.isBlocked) return <BlockedNotice whatsappPhone={court.whatsappPhone} />;
 
   const now = new Date();
   const openWeekdays = new Set(court.openingHours.map((h) => h.weekday));
@@ -62,6 +71,33 @@ async function ReserveContent({ searchParams }: Pick<PageProps<"/reservar">, "se
           pendingExpiryMinutes={court.pendingExpiryMinutes}
         />
       )}
+    </div>
+  );
+}
+
+function BlockedNotice({ whatsappPhone }: { whatsappPhone: string | null }) {
+  const wa = waLink(whatsappPhone, "Hola, mi cuenta está bloqueada y quiero desbloquearla para reservar.");
+  return (
+    <div className="mx-4 flex flex-col items-center gap-4 rounded-2xl bg-white px-5 py-8 text-center shadow-card">
+      <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-state-noshow">
+        <AlertTriangle className="size-7" aria-hidden />
+      </span>
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-lg font-semibold text-ink-900">Tu cuenta está bloqueada</h2>
+        <p className="text-sm leading-[1.4] text-ink-500">
+          Por inasistencias no puedes reservar online. Escríbenos por WhatsApp para desbloquearla.
+        </p>
+      </div>
+      <div className="flex w-full flex-col gap-2">
+        {wa && (
+          <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "brand", size: "xl" }), "w-full")}>
+            Escribir por WhatsApp
+          </a>
+        )}
+        <Link href="/mis-reservas" className={cn(buttonVariants({ variant: "outline", size: "xl" }), "w-full")}>
+          Ver mis reservas
+        </Link>
+      </div>
     </div>
   );
 }
