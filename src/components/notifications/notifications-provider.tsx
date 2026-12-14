@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { markNotificationsReadAction } from "@/lib/actions/notifications";
+import { clearNotificationsAction, markNotificationsReadAction } from "@/lib/actions/notifications";
 import { notificationHref, type NotificationItem } from "@/lib/notifications";
 import { createClient } from "@/lib/supabase/client";
 import type { Database } from "@/types/database";
@@ -23,6 +23,8 @@ type NotificationsState = {
   pendingReceipts: number | null;
   markRead: (id: string) => void;
   markAllRead: () => void;
+  /** Deletes the whole history; resolves to false if it failed. */
+  clearAll: () => Promise<boolean>;
 };
 
 const NotificationsContext = createContext<NotificationsState | null>(null);
@@ -176,9 +178,20 @@ export function NotificationsProvider({ staff, children }: { staff: boolean; chi
     });
   }, []);
 
+  const clearAll = useCallback(async () => {
+    const r = await clearNotificationsAction();
+    if (r.error !== null) {
+      toast.error(r.error);
+      return false;
+    }
+    setItems([]);
+    setUnread(0);
+    return true;
+  }, []);
+
   const value = useMemo(
-    () => ({ staff, ready, items, unread, pendingReceipts, markRead, markAllRead }),
-    [staff, ready, items, unread, pendingReceipts, markRead, markAllRead],
+    () => ({ staff, ready, items, unread, pendingReceipts, markRead, markAllRead, clearAll }),
+    [staff, ready, items, unread, pendingReceipts, markRead, markAllRead, clearAll],
   );
 
   return <NotificationsContext value={value}>{children}</NotificationsContext>;

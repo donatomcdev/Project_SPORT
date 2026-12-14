@@ -15,3 +15,10 @@ export async function markNotificationsRead(
   if (error) return { data: null, error: error.message?.trim() || "No pudimos marcar las notificaciones." };
   return { data: null, error: null };
 }
+
+/** RPC clear_notifications: deletes all of the user's notifications. */
+export async function clearNotifications(supabase: SupabaseClient<Database>): Promise<RpcResult<number>> {
+  const { data, error } = await supabase.rpc("clear_notifications");
+  if (error) return { data: null, error: error.message?.trim() || "No pudimos limpiar el historial." };
+  return { data: data ?? 0, error: null };
+}

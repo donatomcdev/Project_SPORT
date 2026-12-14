@@ -533,6 +533,7 @@ export type Database = {
         Returns: BookingRow
         SetofOptions: BookingSetofOptions
       }
+      clear_notifications: { Args: Record<PropertyKey, never>; Returns: number }
       create_booking: {
         Args: { p_ends: string; p_starts: string }
         Returns: BookingRow
