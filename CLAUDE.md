@@ -12,6 +12,7 @@ Documentos de referencia (son la fuente de verdad, en este orden):
 2. `docs/ARQUITECTURA.md`: stack, estructura de carpetas, modelo de datos y flujos.
 3. `supabase/migrations/20261210000000_esquema_inicial.sql`: esquema, RLS y **toda la lógica de negocio en funciones RPC**.
 4. `docs/PLAN.md`: fases de desarrollo con su checklist. **Trabaja una fase a la vez.**
+5. `docs/OPERACION.md`: configuración real de Supabase, Vercel, Google, procesos programados, pruebas E2E y cómo reparar.
 
 ## Stack
 - **Next.js** (última versión estable, App Router, TypeScript estricto, Server Components por defecto).
