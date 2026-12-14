@@ -9,16 +9,16 @@ import { formatBs } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 
 /**
- * GET /mis-reservas/{id}/comprobante → PNG "boleta" of a confirmed booking.
+ * GET /mis-reservas/{id}/ticket → PNG ticket of a confirmed booking.
  * RLS + getMyBooking make sure it is the signed-in customer's own booking.
  */
-export async function GET(_req: Request, ctx: RouteContext<"/mis-reservas/[id]/comprobante">) {
+export async function GET(_req: Request, ctx: RouteContext<"/mis-reservas/[id]/ticket">) {
   const { id } = await ctx.params;
   const session = await requireUser("/mis-reservas");
   const [booking, court] = await Promise.all([getMyBooking(session.id, id), getCourtInfo()]);
   if (!booking) return new Response("Reserva no encontrada", { status: 404 });
   if (booking.status !== "confirmed") {
-    return new Response("El comprobante solo está disponible para reservas confirmadas", { status: 409 });
+    return new Response("El ticket solo está disponible para reservas confirmadas", { status: 409 });
   }
 
   const pay = paymentLine(booking);

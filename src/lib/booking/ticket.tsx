@@ -86,7 +86,7 @@ export async function renderTicket(t: TicketData): Promise<ImageResponse> {
             <img src={src} width={96} height={132} alt="" />
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <span style={{ ...DISPLAY, fontSize: 60, color: "white", lineHeight: 1 }}>{t.courtName.toUpperCase()}</span>
-              <span style={{ fontSize: 24, color: YELLOW, fontWeight: 600 }}>Comprobante de reserva</span>
+              <span style={{ fontSize: 24, color: YELLOW, fontWeight: 600 }}>Ticket de reserva</span>
             </div>
           </div>
 
@@ -130,7 +130,7 @@ export async function renderTicket(t: TicketData): Promise<ImageResponse> {
           </div>
         </div>
         <span style={{ display: "flex", justifyContent: "center", fontSize: 18, color: INK_500, marginTop: 16 }}>
-          Emitido el {t.issuedAt} · Presenta este comprobante al llegar
+          Emitido el {t.issuedAt} · Muestra este ticket al llegar
         </span>
       </div>
     ),
