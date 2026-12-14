@@ -445,6 +445,7 @@ export type Database = {
           night_starts_at: string
           no_show_block_threshold: number
           payment_qr_path: string | null
+          payment_qr_updated_at: string | null
           pending_expiry_minutes: number
           photos: string[]
           reminder_minutes_before: number
@@ -471,6 +472,7 @@ export type Database = {
           night_starts_at?: string
           no_show_block_threshold?: number
           payment_qr_path?: string | null
+          payment_qr_updated_at?: string | null
           pending_expiry_minutes?: number
           photos?: string[]
           reminder_minutes_before?: number
@@ -496,6 +498,7 @@ export type Database = {
           night_starts_at?: string
           no_show_block_threshold?: number
           payment_qr_path?: string | null
+          payment_qr_updated_at?: string | null
           pending_expiry_minutes?: number
           photos?: string[]
           reminder_minutes_before?: number

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Eye, EyeOff, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Plus, QrCode } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -21,6 +21,7 @@ import { dayHeading } from "@/lib/booking/days";
 import { getAgendaBookings } from "@/lib/data/admin";
 import { getCourtInfo } from "@/lib/data/court";
 import { formatLaPaz, fromLaPazLocal, toDateKeyLaPaz } from "@/lib/dates";
+import { paymentQrStatus } from "@/lib/payment-qr";
 import { cn } from "@/lib/utils";
 import { LiveRefresh } from "@/components/live/live-refresh";
 import { NotificationBell } from "@/components/notifications/notification-bell";
@@ -61,6 +62,8 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
   const prev = shiftDateKey(dateKey, -step);
   const next = shiftDateKey(dateKey, step);
   const qs = (d: string, v = week, c = showCancelled) => `/admin?d=${d}${v ? "&v=semana" : ""}${c ? "&canceladas=1" : ""}`;
+
+  const qr = paymentQrStatus(court.paymentQrPath, court.paymentQrUpdatedAt, now);
 
   const title = week
     ? `${formatLaPaz(fromLaPazLocal(days[0], "12:00"), "d")} al ${formatLaPaz(fromLaPazLocal(days[6], "12:00"), "d 'de' MMMM")}`
@@ -128,6 +131,22 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
           </div>
         </div>
       </header>
+
+      {qr.state !== "ok" && (
+        <Link
+          href="/admin/configuracion"
+          className="mx-4 mt-3 flex min-h-11 items-center gap-3 rounded-2xl border border-state-pending bg-amber-50 px-4 py-3 text-sm text-state-pending-ink lg:mx-8"
+        >
+          <QrCode className="size-5 shrink-0" aria-hidden />
+          <span className="flex-1">
+            <span className="font-semibold">
+              {qr.state === "missing" ? "No hay QR de pago." : "El QR de pago ya venció."}
+            </span>{" "}
+            Sube el de esta semana para que los clientes puedan pagar.
+          </span>
+          <ChevronRight className="size-4 shrink-0" aria-hidden />
+        </Link>
+      )}
 
       <div className="flex flex-col gap-4 px-4 pt-4 lg:px-8">
         <div className="grid grid-cols-3 gap-2.5 lg:max-w-xl">

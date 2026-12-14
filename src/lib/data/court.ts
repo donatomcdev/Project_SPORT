@@ -26,6 +26,8 @@ export type CourtInfo = {
   photos: string[];
   /** Public URL of the payment QR image, or null until staff uploads one. */
   paymentQrUrl: string | null;
+  paymentQrPath: string | null;
+  paymentQrUpdatedAt: string | null;
   /** Free text, one "Label: value" per line (e.g. "Banco: BCP"). */
   bankDetails: string | null;
   dayRate: number;
@@ -81,6 +83,8 @@ export async function getCourtInfo(): Promise<CourtInfo> {
     rulesText: s.rules_text,
     photos: (s.photos ?? []).map(publicAssetUrl),
     paymentQrUrl: s.payment_qr_path ? publicAssetUrl(s.payment_qr_path) : null,
+    paymentQrPath: s.payment_qr_path,
+    paymentQrUpdatedAt: s.payment_qr_updated_at ?? null,
     bankDetails: s.bank_details,
     dayRate: Number(s.day_rate_per_hour),
     nightRate: Number(s.night_rate_per_hour),

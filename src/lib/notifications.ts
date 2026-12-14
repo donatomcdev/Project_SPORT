@@ -23,6 +23,7 @@ const TONES: Record<string, NotificationTone> = {
   receipt_uploaded: "review",
   booking_reminder: "warning",
   booking_expired: "warning",
+  qr_reminder: "warning",
   booking_cancelled: "danger",
   payment_rejected: "danger",
   account_blocked: "danger",
@@ -37,6 +38,7 @@ export function notificationTone(type: string): NotificationTone {
 export function notificationHref(item: Pick<NotificationItem, "type" | "bookingId">, staff: boolean): string | null {
   if (staff) {
     if (item.bookingId) return `/admin/reservas/${item.bookingId}`;
+    if (item.type === "qr_reminder") return "/admin/configuracion";
     return item.type === "customer_blocked" ? "/admin/clientes?f=bloqueados" : null;
   }
   if (item.type === "account_blocked" || item.type === "account_unblocked") return "/perfil";

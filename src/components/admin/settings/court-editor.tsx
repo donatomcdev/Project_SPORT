@@ -8,6 +8,7 @@ import { saveCourtInfo, setCourtPhotos, setPaymentQr } from "@/lib/actions/setti
 import { osmEmbedUrl } from "@/lib/court";
 import type { AdminSettings } from "@/lib/data/settings-admin";
 import { compressImage } from "@/lib/image-compress";
+import { paymentQrStatus, qrAgeLabel } from "@/lib/payment-qr";
 import { formatLocalPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -107,13 +108,14 @@ export function CourtEditor({ settings }: { settings: AdminSettings }) {
 
       <SaveButton busy={busy} onClick={submit}>Guardar datos de la cancha</SaveButton>
 
-      <QrEditor path={settings.paymentQrPath} />
+      <QrEditor path={settings.paymentQrPath} updatedAt={settings.paymentQrUpdatedAt} />
       <PhotosEditor photos={settings.photos} />
     </>
   );
 }
 
-function QrEditor({ path }: { path: string | null }) {
+function QrEditor({ path, updatedAt }: { path: string | null; updatedAt: string | null }) {
+  const status = paymentQrStatus(path, updatedAt);
   const input = useRef<HTMLInputElement>(null);
   const [busy, start] = useTransition();
   const { save } = useSave();
@@ -133,7 +135,7 @@ function QrEditor({ path }: { path: string | null }) {
   }
 
   return (
-    <SettingsCard title="QR de pago" subtitle="Es el QR que ven los clientes para pagar el adelanto. Recuerda cambiarlo antes de que venza.">
+    <SettingsCard title="QR de pago" subtitle="Es el QR que ven los clientes para pagar el adelanto. Sube uno nuevo cada domingo: dura una semana.">
       <div className="flex items-center gap-4">
         <span className="flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-ink-100">
           {path ? (
@@ -154,6 +156,12 @@ function QrEditor({ path }: { path: string | null }) {
         </button>
         <input ref={input} type="file" accept={IMAGE_ACCEPT} className="hidden" onChange={pick} />
       </div>
+      {status.state !== "missing" && (
+        <p className={cn("text-sm font-semibold", status.state === "stale" ? "text-state-noshow-ink" : "text-state-confirmed")}>
+          {qrAgeLabel(status.days)}
+          {status.state === "stale" && " · ya venció, sube el de esta semana"}
+        </p>
+      )}
     </SettingsCard>
   );
 }

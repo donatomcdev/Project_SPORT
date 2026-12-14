@@ -13,6 +13,7 @@ export type AdminSettings = {
   rulesText: string;
   bankDetails: string;
   paymentQrPath: string | null;
+  paymentQrUpdatedAt: string | null;
   photos: string[];
   dayRate: number;
   nightRate: number;
@@ -39,6 +40,7 @@ export async function getAdminSettings(): Promise<AdminSettings> {
     rulesText: s.rules_text ?? "",
     bankDetails: s.bank_details ?? "",
     paymentQrPath: s.payment_qr_path,
+    paymentQrUpdatedAt: s.payment_qr_updated_at ?? null,
     photos: s.photos ?? [],
     dayRate: Number(s.day_rate_per_hour),
     nightRate: Number(s.night_rate_per_hour),
