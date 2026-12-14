@@ -85,7 +85,7 @@ function BlockedNotice({ whatsappPhone }: { whatsappPhone: string | null }) {
   const wa = waLink(whatsappPhone, "Hola, mi cuenta está bloqueada y quiero desbloquearla para reservar.");
   return (
     <div className="mx-4 flex flex-col items-center gap-4 rounded-2xl bg-white px-5 py-8 text-center shadow-card">
-      <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-state-noshow">
+      <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-state-noshow-ink">
         <AlertTriangle className="size-7" aria-hidden />
       </span>
       <div className="flex flex-col gap-1.5">

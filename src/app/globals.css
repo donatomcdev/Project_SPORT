@@ -35,6 +35,13 @@
   --color-state-cancelled: #6b7280;
   --color-state-noshow: #dc2626;
   --color-state-review: #2563eb;
+  /* Text on the soft state backgrounds (amber-100, red-100, blue-100…):
+     the base shades above fail WCAG AA there, so text uses these darker inks.
+     Keep the base shades for dots, borders and fills. */
+  --color-state-pending-ink: #92400e;
+  --color-state-cancelled-ink: #4b5563;
+  --color-state-noshow-ink: #b91c1c;
+  --color-state-review-ink: #1d4ed8;
 
   --shadow-card: 0 8px 24px -4px rgb(10 38 23 / 0.1);
   --color-sidebar-ring: var(--sidebar-ring);

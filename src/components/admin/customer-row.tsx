@@ -12,7 +12,7 @@ import { BlockButton } from "./customer-actions";
 export function NoShowDots({ count, threshold }: { count: number; threshold: number }) {
   const danger = count > 0;
   return (
-    <span className={cn("flex items-center gap-1.5 text-xs", danger ? "text-state-noshow" : "text-ink-500")}>
+    <span className={cn("flex items-center gap-1.5 text-xs", danger ? "text-state-noshow-ink" : "text-ink-500")}>
       <span className="flex gap-0.5" aria-hidden>
         {Array.from({ length: threshold }, (_, i) => (
           <span key={i} className={cn("size-2 rounded-full", i < count ? "bg-state-noshow" : "bg-ink-200")} />
@@ -39,7 +39,7 @@ export function CustomerRow({ c, threshold }: { c: CustomerItem; threshold: numb
     <Avatar
       url={c.avatarUrl}
       name={name}
-      className={cn("size-11 text-sm font-semibold", c.isBlocked ? "bg-red-50 text-state-noshow" : "bg-green-50 text-green-700")}
+      className={cn("size-11 text-sm font-semibold", c.isBlocked ? "bg-red-50 text-state-noshow-ink" : "bg-green-50 text-green-700")}
     />
   );
 
@@ -51,7 +51,7 @@ export function CustomerRow({ c, threshold }: { c: CustomerItem; threshold: numb
           {info}
         </Link>
         <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 font-display text-[11px] text-state-noshow not-italic">
+          <span className="flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 font-display text-[11px] text-state-noshow-ink not-italic">
             <span className="size-1.5 rounded-full bg-state-noshow" aria-hidden />
             Cuenta bloqueada
           </span>

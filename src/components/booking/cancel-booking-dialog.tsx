@@ -73,7 +73,7 @@ export function CancelBookingDialog({
           <DialogDescription className="text-sm text-ink-700">{when}</DialogDescription>
         </DialogHeader>
         {late ? (
-          <p className="flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm leading-[1.45] text-state-noshow">
+          <p className="flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm leading-[1.45] text-state-noshow-ink">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             Faltan menos de {freeCancelHours} h para tu turno. Si cancelas ahora, se retiene el adelanto de{" "}
             {formatBs(deposit)}.

@@ -115,7 +115,7 @@ export function ManualBookingForm({ initialDate, initialTime, openingHours, slot
             </select>
           </Field>
         </div>
-        {times.length === 0 && <p className="text-sm text-state-noshow">La cancha no abre ese día.</p>}
+        {times.length === 0 && <p className="text-sm text-state-noshow-ink">La cancha no abre ese día.</p>}
       </Section>
 
       <Section title="Cliente">
@@ -150,7 +150,7 @@ export function ManualBookingForm({ initialDate, initialTime, openingHours, slot
           <Row label="Total">{currentQuote?.error ? "—" : currentQuote ? formatBs(currentQuote.total) : "…"}</Row>
           <Row label="Adelanto">{currentQuote?.error ? "—" : currentQuote ? formatBs(currentQuote.deposit) : "…"}</Row>
         </dl>
-        {currentQuote?.error && <p className="text-sm text-state-noshow">{currentQuote.error}</p>}
+        {currentQuote?.error && <p className="text-sm text-state-noshow-ink">{currentQuote.error}</p>}
         <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-ink-100 px-3.5">
           <input type="checkbox" checked={depositPaid} onChange={(e) => setDepositPaid(e.target.checked)} className="size-5 accent-green-700" />
           <span className="text-sm font-semibold text-ink-900">El adelanto ya está pagado</span>

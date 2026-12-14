@@ -100,9 +100,9 @@ export function IncomeTab({
           label="Cobrado"
           value={formatBs(collected)}
           note={change === null ? "Sin datos del periodo anterior" : `${change > 0 ? "+" : ""}${change} % vs periodo anterior`}
-          noteClass={change === null ? undefined : change >= 0 ? "text-state-confirmed" : "text-state-noshow"}
+          noteClass={change === null ? undefined : change >= 0 ? "text-state-confirmed" : "text-state-noshow-ink"}
         />
-        <Stat icon={PiggyBank} label="Adelantos retenidos" value={formatBs(retained)} note={`${late} ${late === 1 ? "cancelación tardía" : "cancelaciones tardías"}`} noteClass="text-state-pending" />
+        <Stat icon={PiggyBank} label="Adelantos retenidos" value={formatBs(retained)} note={`${late} ${late === 1 ? "cancelación tardía" : "cancelaciones tardías"}`} noteClass="text-state-pending-ink" />
         <Stat icon={ArrowDownLeft} label="Devoluciones" value={formatBs(refunds)} note="Adelantos devueltos o por devolver" />
         <Stat icon={ChartColumn} label="Neto" value={formatBs(net)} note="Cobrado − devoluciones" tone="dark" />
       </div>
@@ -155,14 +155,14 @@ export function BookingsTab({ s }: { s: BookingsSummary }) {
         <Card title="Atención" subtitle="Lo que conviene revisar">
           <ul className="flex flex-col divide-y divide-ink-100">
             <li className="flex items-center gap-3 py-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-red-50 text-state-noshow">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-red-50 text-state-noshow-ink">
                 <UserX className="size-4" aria-hidden />
               </span>
               <span className="flex-1 text-sm text-ink-700">Inasistencias</span>
               <span className="text-lg font-semibold text-ink-900">{s.noShows}</span>
             </li>
             <li className="flex items-center gap-3 py-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-fire-soft text-state-pending">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-fire-soft text-state-pending-ink">
                 <Clock className="size-4" aria-hidden />
               </span>
               <span className="flex-1 text-sm text-ink-700">Cancelaciones tardías (adelanto retenido)</span>

@@ -131,8 +131,8 @@ async function Agenda({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
       <div className="flex flex-col gap-4 px-4 pt-4 lg:px-8">
         <div className="grid grid-cols-3 gap-2.5 lg:max-w-xl">
           <Stat value={counts.total} label="Reservas" className="bg-white text-ink-900" />
-          <Stat value={counts.pending} label="Por pagar" className="bg-amber-100 text-state-pending" />
-          <Stat value={counts.review} label="Por revisar" className="bg-blue-100 text-state-review" href="/admin/comprobantes" />
+          <Stat value={counts.pending} label="Por pagar" className="bg-amber-100 text-state-pending-ink" />
+          <Stat value={counts.review} label="Por revisar" className="bg-blue-100 text-state-review-ink" href="/admin/comprobantes" />
         </div>
 
         {week ? (

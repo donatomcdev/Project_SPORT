@@ -55,7 +55,7 @@ export function PaymentFlow({
 export function ReleasedNotice() {
   return (
     <div className="flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-10 text-center shadow-card">
-      <span className="flex size-12 items-center justify-center rounded-full bg-amber-100 text-state-pending">
+      <span className="flex size-12 items-center justify-center rounded-full bg-amber-100 text-state-pending-ink">
         <CalendarX className="size-6" aria-hidden />
       </span>
       <h2 className="font-display text-2xl leading-[1.05] text-ink-900">El horario se liberó</h2>

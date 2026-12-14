@@ -70,7 +70,7 @@ async function MyBookings({ searchParams }: Pick<PageProps<"/mis-reservas">, "se
         ) : (
           <>
             {toPay.length > 0 && (
-              <p className="flex items-center gap-2.5 rounded-xl bg-amber-100 px-3.5 py-3 text-xs leading-[1.4] text-state-pending">
+              <p className="flex items-center gap-2.5 rounded-xl bg-amber-100 px-3.5 py-3 text-xs leading-[1.4] text-state-pending-ink">
                 <Timer className="size-5 shrink-0" aria-hidden />
                 {toPay.length === 1
                   ? `Tienes 1 reserva por pagar. Se libera a las ${formatTimeLaPaz(toPay[0].expiresAt!)}.`

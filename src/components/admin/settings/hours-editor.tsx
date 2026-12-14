@@ -91,7 +91,7 @@ export function HoursEditor({ hours }: { hours: OpeningRange[] }) {
                     return (
                       <div key={realIndex} className="flex flex-col gap-1.5">
                         {gap && <p className="border-l-2 border-ink-200 pl-2 text-xs text-ink-500">{gap}</p>}
-                        {overlap && <p className="text-xs text-state-noshow">Esta franja se superpone con la anterior.</p>}
+                        {overlap && <p className="text-xs text-state-noshow-ink">Esta franja se superpone con la anterior.</p>}
                         <div className="flex items-center gap-2">
                           <span className="w-14 shrink-0 text-xs text-ink-500">{rangeLabel(r, i, sorted.length)}</span>
                           <TimeSelect value={r.open} label={`${name}: abre`} onChange={(v) => update(w, (d) => ({ ...d, ranges: d.ranges.map((x, j) => (j === realIndex ? { ...x, open: v } : x)) }))} />
@@ -107,7 +107,7 @@ export function HoursEditor({ hours }: { hours: OpeningRange[] }) {
                             <X className="size-4" aria-hidden />
                           </button>
                         </div>
-                        {r.close <= r.open && <p className="text-xs text-state-noshow">La hora de cierre debe ser posterior a la de apertura.</p>}
+                        {r.close <= r.open && <p className="text-xs text-state-noshow-ink">La hora de cierre debe ser posterior a la de apertura.</p>}
                       </div>
                     );
                   })}

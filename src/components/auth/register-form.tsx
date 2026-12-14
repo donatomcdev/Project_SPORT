@@ -133,7 +133,7 @@ export function RegisterForm() {
             </span>
           </label>
           {errors.acceptTerms && (
-            <p className="text-xs text-state-noshow">{errors.acceptTerms.message}</p>
+            <p className="text-xs text-state-noshow-ink">{errors.acceptTerms.message}</p>
           )}
         </div>
         <Button type="submit" size="xl" className="w-full" disabled={pending}>

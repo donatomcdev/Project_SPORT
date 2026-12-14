@@ -2,11 +2,11 @@ import type { BadgeTone, StatusBadge as Badge } from "@/lib/booking/status";
 import { cn } from "@/lib/utils";
 
 const TONES: Record<BadgeTone, string> = {
-  pending: "bg-amber-100 text-state-pending",
+  pending: "bg-amber-100 text-state-pending-ink",
   confirmed: "bg-green-100 text-state-confirmed",
-  review: "bg-blue-100 text-state-review",
-  cancelled: "bg-ink-100 text-state-cancelled",
-  noshow: "bg-red-100 text-state-noshow",
+  review: "bg-blue-100 text-state-review-ink",
+  cancelled: "bg-ink-100 text-state-cancelled-ink",
+  noshow: "bg-red-100 text-state-noshow-ink",
 };
 
 const DOTS: Record<BadgeTone, string> = {

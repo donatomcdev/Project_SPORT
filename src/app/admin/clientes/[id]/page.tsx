@@ -66,7 +66,7 @@ async function Customer({ params }: Pick<PageProps<"/admin/clientes/[id]">, "par
           </dl>
           {c.role === "customer" && (
             <div className="flex items-center justify-between gap-2 border-t border-ink-100 pt-3">
-              <span className={cn("text-sm font-semibold", c.isBlocked ? "text-state-noshow" : "text-state-confirmed")}>
+              <span className={cn("text-sm font-semibold", c.isBlocked ? "text-state-noshow-ink" : "text-state-confirmed")}>
                 {c.isBlocked ? "Cuenta bloqueada" : "Cuenta activa"}
               </span>
               <BlockButton userId={c.id} name={name} blocked={c.isBlocked} />

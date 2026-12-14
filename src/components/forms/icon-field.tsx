@@ -47,7 +47,7 @@ export function IconField({
         )}
       >
         <Icon
-          className={cn("size-5 shrink-0", error ? "text-state-noshow" : "text-ink-500")}
+          className={cn("size-5 shrink-0", error ? "text-state-noshow-ink" : "text-ink-500")}
           aria-hidden
         />
         {prefix && <span className="text-base text-ink-700">{prefix}</span>}
@@ -72,7 +72,7 @@ export function IconField({
         )}
       </div>
       {error ? (
-        <p id={`${id}-error`} className="text-xs leading-[1.4] text-state-noshow">
+        <p id={`${id}-error`} className="text-xs leading-[1.4] text-state-noshow-ink">
           {error}
         </p>
       ) : hint ? (

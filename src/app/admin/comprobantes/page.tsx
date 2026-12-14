@@ -64,7 +64,7 @@ async function Receipts({ searchParams }: Pick<PageProps<"/admin/comprobantes">,
         {list.map((r) => (
           <article key={r.id} className="flex flex-col gap-3.5 rounded-2xl bg-white p-4 shadow-card">
             <div className="flex items-center gap-3">
-              <Avatar url={r.avatarUrl} name={r.name} className="size-11 bg-blue-100 text-sm font-semibold text-state-review" />
+              <Avatar url={r.avatarUrl} name={r.name} className="size-11 bg-blue-100 text-sm font-semibold text-state-review-ink" />
               <Link href={`/admin/reservas/${r.id}`} className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-[15px] font-semibold text-ink-900">{r.name}</span>
                 <span className="text-xs text-ink-500 capitalize">
@@ -72,7 +72,7 @@ async function Receipts({ searchParams }: Pick<PageProps<"/admin/comprobantes">,
                 </span>
               </Link>
               <div className="flex flex-col items-end">
-                <span className="font-display text-lg leading-none text-state-review normal-case">{formatBs(r.depositAmount)}</span>
+                <span className="font-display text-lg leading-none text-state-review-ink normal-case">{formatBs(r.depositAmount)}</span>
                 <span className="text-xs text-ink-500">
                   {reviewed ? (r.review === "approved" ? "Aprobado" : "Rechazado") : ago(r.uploadedAt, nowMs)}
                 </span>

@@ -116,14 +116,14 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
           <Card title="Pagos">
             <dl className="flex flex-col gap-2.5 text-sm">
               <Row label="Total">{formatBs(b.totalPrice)}</Row>
-              <Row label="Adelanto" valueClass={b.amountPaid >= b.depositAmount ? "text-state-confirmed" : "text-state-pending"}>
+              <Row label="Adelanto" valueClass={b.amountPaid >= b.depositAmount ? "text-state-confirmed" : "text-state-pending-ink"}>
                 {formatBs(b.depositAmount)} · {b.amountPaid >= b.depositAmount ? "cobrado" : "sin cobrar"}
               </Row>
               <Row label="Pagado">{formatBs(b.amountPaid)}</Row>
               {b.status !== "cancelled" && (
                 <Row label="Saldo en la cancha" valueClass="text-fire-orange text-base">{formatBs(pay.balance)}</Row>
               )}
-              {b.refundDue > 0 && <Row label="Devolución pendiente" valueClass="text-state-noshow">{formatBs(b.refundDue)}</Row>}
+              {b.refundDue > 0 && <Row label="Devolución pendiente" valueClass="text-state-noshow-ink">{formatBs(b.refundDue)}</Row>}
               {b.refundedAmount > 0 && <Row label="Devuelto">{formatBs(b.refundedAmount)}</Row>}
             </dl>
           </Card>
@@ -142,7 +142,7 @@ async function BookingDetail({ params }: Pick<PageProps<"/admin/reservas/[id]">,
                       ? "Por revisar"
                       : undefined
               }
-              asideClass={b.receiptReview === "rejected" ? "text-state-noshow" : b.receiptReview === "pending_review" ? "text-state-review" : "text-state-confirmed"}
+              asideClass={b.receiptReview === "rejected" ? "text-state-noshow-ink" : b.receiptReview === "pending_review" ? "text-state-review-ink" : "text-state-confirmed"}
             >
               <ReceiptPreview url={b.receiptUrl} isPdf={b.receiptIsPdf} />
               {b.reviewNote && <p className="text-sm text-ink-700">Motivo: {b.reviewNote}</p>}
@@ -189,7 +189,7 @@ function EventIcon({ event }: { event: string }) {
     : CircleCheck;
   const bad = Icon === CircleX;
   return (
-    <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full", bad ? "bg-red-50 text-state-noshow" : "bg-green-50 text-green-700")}>
+    <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full", bad ? "bg-red-50 text-state-noshow-ink" : "bg-green-50 text-green-700")}>
       <Icon className="size-4" aria-hidden />
     </span>
   );
