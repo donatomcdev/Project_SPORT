@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   title: "Vico's Sport",
   description:
     "Reserva tu horario en la cancha de futsal Vico's Sport en pocos pasos.",
+  // iPhone: open full screen when added to the home screen.
+  appleWebApp: { capable: true, title: "Vico's Sport", statusBarStyle: "black" },
 };
 
 export const viewport: Viewport = {

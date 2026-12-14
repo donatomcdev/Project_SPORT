@@ -13,6 +13,7 @@ import { getCourtInfo } from "@/lib/data/court";
 import { toDateKeyLaPaz } from "@/lib/dates";
 import { formatDuration } from "@/lib/booking/durations";
 import { cn } from "@/lib/utils";
+import { InstallApp } from "@/components/pwa/install-app";
 
 /** P1 · Inicio: hero, current tariffs, active promotions and how to get there. */
 export default async function HomePage() {
@@ -94,6 +95,8 @@ export default async function HomePage() {
           </h2>
           <LocationCard court={court} />
         </section>
+
+        <InstallApp />
       </div>
 
       <footer className="mt-auto px-4 py-8 text-center text-xs leading-[1.8] text-ink-500">

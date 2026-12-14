@@ -13,6 +13,7 @@ import { formatLaPaz } from "@/lib/dates";
 import { formatPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { InstallApp } from "@/components/pwa/install-app";
 
 export default function ProfilePage() {
   return (
@@ -95,6 +96,8 @@ async function Profile() {
             <ProfileRowButton icon={LogOut} value="Cerrar sesión" tone="danger" />
           </form>
         </ProfileCard>
+
+        <InstallApp />
       </div>
     </>
   );
