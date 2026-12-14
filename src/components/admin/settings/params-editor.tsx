@@ -14,7 +14,7 @@ const FIELDS = [
   ["pendingExpiryMinutes", "Plazo para pagar (minutos)", "Después de este tiempo sin comprobante, la reserva se libera."],
   ["freeCancelHours", "Cancelación sin costo (horas)", "Con menos tiempo que esto, se retiene el adelanto."],
   ["noShowBlockThreshold", "Faltas para bloquear", "Inasistencias que bloquean la cuenta del cliente."],
-  ["reminderHoursBefore", "Recordatorio (horas antes)", "Cuándo se avisa al cliente antes de su turno."],
+  ["reminderHoursBefore", "Recordatorio (horas antes)", "Cuándo se avisa al cliente y al personal antes de cada reserva."],
 ] as const;
 
 type Key = (typeof FIELDS)[number][0];

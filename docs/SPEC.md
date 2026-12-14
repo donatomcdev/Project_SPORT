@@ -90,8 +90,8 @@ Web app responsiva para que los clientes reserven por internet turnos en **una c
 
 ### 4.4 Notificaciones
 - **RF-17** **Campanita in-app** en tiempo real (Supabase Realtime), con un contador de no leídas y la opción de marcarlas como leídas.
-- **RF-18** El **cliente** recibe: confirmación de la reserva, pago validado o rechazado, reserva expirada, reserva cancelada por el personal, **recordatorio 2 h antes** del turno, y cuenta bloqueada o desbloqueada.
-- **RF-19** El **personal** recibe: nueva reserva, **nuevo comprobante por validar**, cancelación por un cliente y cliente bloqueado.
+- **RF-18** El **cliente** recibe: confirmación de la reserva, pago validado o rechazado, reserva expirada, reserva cancelada por el personal, **recordatorio antes del turno** (1 h por defecto, configurable en Parámetros), y cuenta bloqueada o desbloqueada.
+- **RF-19** El **personal** recibe: nueva reserva, recordatorio de cada reserva confirmada (el mismo tiempo antes que el cliente, también las de invitados), **nuevo comprobante por validar**, cancelación por un cliente y cliente bloqueado.
 - **RF-20** **WhatsApp manual:** en el detalle de una reserva, botones que abren `https://wa.me/<celular>?text=<mensaje>` con plantillas (confirmación, recordatorio y rechazo de comprobante). Sin costo, porque lo envía el personal.
 
 ## 5. Pantallas
