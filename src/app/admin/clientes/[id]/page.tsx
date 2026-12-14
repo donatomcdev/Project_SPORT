@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { BackHeader } from "@/components/admin/back-header";
-import { BlockButton } from "@/components/admin/customer-actions";
+import { BlockButton, DeleteCustomerButton } from "@/components/admin/customer-actions";
 import { Avatar } from "@/components/profile/avatar";
 import { NoShowDots } from "@/components/admin/customer-row";
 import { BLOCK_TONES } from "@/components/admin/tones";
@@ -17,8 +16,6 @@ import { formatPhone } from "@/lib/phone";
 import { waLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Cliente" };
-
 /** Customer history, no-shows and block/unblock (RF-14). */
 export default function CustomerPage({ params }: PageProps<"/admin/clientes/[id]">) {
   return (
@@ -29,7 +26,7 @@ export default function CustomerPage({ params }: PageProps<"/admin/clientes/[id]
 }
 
 async function Customer({ params }: Pick<PageProps<"/admin/clientes/[id]">, "params">) {
-  await requireStaff();
+  const session = await requireStaff();
   const { id } = await params;
   const [c, bookings, court] = await Promise.all([getCustomer(id), getCustomerBookings(id), getCourtInfo()]);
   if (!c) notFound();
@@ -72,6 +69,7 @@ async function Customer({ params }: Pick<PageProps<"/admin/clientes/[id]">, "par
               <BlockButton userId={c.id} name={name} blocked={c.isBlocked} />
             </div>
           )}
+          {c.role === "customer" && session.role === "admin" && <DeleteCustomerButton userId={c.id} name={name} />}
         </section>
 
         <h2 className="pt-2 font-display text-xs text-ink-500 not-italic">Historial</h2>

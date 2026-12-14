@@ -81,7 +81,13 @@ export async function setCustomerBlocked(supabase: Client, userId: string, block
   return done(data, error);
 }
 
-export async function setUserRole(supabase: Client, userId: string, role: "employee" | "customer"): Promise<Ok> {
+/** Deletes a customer's account; past bookings stay as "Cliente eliminado" (admin only). */
+export async function deleteCustomer(supabase: Client, userId: string): Promise<RpcResult<true>> {
+  const { error } = await supabase.rpc("delete_customer", { p_user_id: userId });
+  return error ? { data: null, error: error.message } : { data: true, error: null };
+}
+
+export async function setUserRole(supabase: Client, userId: string, role: "admin" | "employee" | "customer"): Promise<Ok> {
   const { data, error } = await supabase.rpc("set_user_role", { p_user_id: userId, p_role: role });
   return done(data, error);
 }

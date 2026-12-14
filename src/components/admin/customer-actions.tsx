@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { setCustomerBlockedAction, setEmployeeAction } from "@/lib/actions/admin";
+import { deleteCustomerAction, setAdminAction, setCustomerBlockedAction, setEmployeeAction } from "@/lib/actions/admin";
 
 import { ActionDialog } from "./action-dialog";
 
@@ -63,6 +63,48 @@ export function EmployeeRoleButton({
       success={employee ? "Rol de empleado quitado." : "Ahora es empleado."}
       destructive={employee}
       run={() => setEmployeeAction(userId, !employee)}
+    />
+  );
+}
+
+/** Make an employee administrator, or an administrator back to employee (admin only). */
+export function AdminRoleButton({ userId, name, admin }: { userId: string; name: string; admin: boolean }) {
+  return (
+    <ActionDialog
+      trigger={(open) => (
+        <Button variant="outline" className="h-11 rounded-full px-4 text-sm font-semibold" onClick={open}>
+          {admin ? "Quitar admin" : "Hacer admin"}
+        </Button>
+      )}
+      title={admin ? `¿Quitar el rol de administrador a ${name}?` : `¿Hacer administrador a ${name}?`}
+      description={
+        admin
+          ? "Seguirá como empleado: ya no verá Ingresos ni podrá gestionar el equipo."
+          : "Tendrá los mismos permisos que tú: ver Ingresos, gestionar empleados y nombrar o quitar administradores."
+      }
+      confirmLabel={admin ? "Sí, quitar admin" : "Sí, hacer administrador"}
+      success={admin ? "Ahora es empleado." : "Ahora es administrador."}
+      destructive={admin}
+      run={() => setAdminAction(userId, !admin)}
+    />
+  );
+}
+
+/** Deletes a customer's account for good (admin only). Past bookings stay, anonymized. */
+export function DeleteCustomerButton({ userId, name }: { userId: string; name: string }) {
+  return (
+    <ActionDialog
+      trigger={(open) => (
+        <Button variant="outline" className="h-11 w-full rounded-full text-sm font-semibold text-state-noshow-ink" onClick={open}>
+          Eliminar cuenta
+        </Button>
+      )}
+      title={`¿Eliminar la cuenta de ${name}?`}
+      description="Se borran su acceso, sus datos y sus notificaciones. Sus reservas pasadas quedan en los reportes como «Cliente eliminado». No se puede deshacer."
+      confirmLabel="Sí, eliminar cuenta"
+      success="Cuenta eliminada."
+      destructive
+      run={() => deleteCustomerAction(userId)}
     />
   );
 }

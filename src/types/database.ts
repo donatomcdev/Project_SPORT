@@ -669,6 +669,10 @@ export type Database = {
         SetofOptions: ProfileSetofOptions
       }
       set_opening_hours: { Args: { p_ranges: Json }; Returns: number }
+      delete_customer: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
       set_user_role: {
         Args: {
           p_role: Database["public"]["Enums"]["user_role"]

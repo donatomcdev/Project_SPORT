@@ -1,16 +1,13 @@
 import { Lock, Plus } from "lucide-react";
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AdminPageHeader } from "@/components/admin/admin-header";
-import { EmployeeRoleButton } from "@/components/admin/customer-actions";
+import { AdminRoleButton, EmployeeRoleButton } from "@/components/admin/customer-actions";
 import { LiveSearch } from "@/components/admin/live-search";
 import { Avatar } from "@/components/profile/avatar";
 import { requireAdmin } from "@/lib/auth/session";
 import { searchProfiles } from "@/lib/data/admin";
 import { formatPhone } from "@/lib/phone";
-
-export const metadata: Metadata = { title: "Empleados" };
 
 /** A5 · employees, admin only (RF-14, set_user_role). */
 export default function EmployeesPage({ searchParams }: PageProps<"/admin/empleados">) {
@@ -32,7 +29,7 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
 
   return (
     <>
-      <AdminPageHeader title="Empleados" subtitle="Solo el administrador ve esta sección" />
+      <AdminPageHeader title="Empleados" subtitle="Solo los administradores ven esta sección" />
       <div className="flex flex-col gap-3 px-4 pt-4 lg:max-w-xl lg:px-8">
         <section className="flex flex-col gap-1 rounded-2xl bg-white p-4 shadow-card">
           <h2 className="pb-2 font-display text-xs text-ink-500 not-italic">
@@ -43,16 +40,20 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
               const me = p.id === session.id;
               const name = p.fullName || "Sin nombre";
               return (
-                <li key={p.id} className="flex items-center gap-3 py-2.5">
+                <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
                   <Avatar url={p.avatarUrl} name={name} className={`size-11 text-sm font-semibold ${p.role === "admin" ? "bg-brand-red text-white" : "bg-pitch-900 text-fire-yellow"}`} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-[15px] font-semibold text-ink-900">{name}{me && " (tú)"}</span>
                     <span className="text-xs text-ink-500">{p.phone ? formatPhone(p.phone) : "Sin celular"}</span>
                   </span>
-                  {p.role === "admin" ? (
+                  {p.role === "admin" && (
                     <span className="rounded-full bg-fire-soft px-2.5 py-1 font-display text-[11px] text-brand-red not-italic">Administrador</span>
-                  ) : (
-                    <EmployeeRoleButton userId={p.id} name={name} employee compact />
+                  )}
+                  {!me && (
+                    <span className="flex basis-full justify-end gap-2 sm:basis-auto">
+                      <AdminRoleButton userId={p.id} name={name} admin={p.role === "admin"} />
+                      {p.role !== "admin" && <EmployeeRoleButton userId={p.id} name={name} employee compact />}
+                    </span>
                   )}
                 </li>
               );
@@ -91,7 +92,7 @@ async function Employees({ searchParams }: Pick<PageProps<"/admin/empleados">, "
           <h2 className="text-sm font-semibold text-ink-900">Qué puede hacer un empleado</h2>
           <p className="flex items-center gap-2 text-sm text-ink-700"><Plus className="size-4 text-green-700" aria-hidden /> Agenda, reservas manuales y comprobantes</p>
           <p className="flex items-center gap-2 text-sm text-ink-700"><Plus className="size-4 text-green-700" aria-hidden /> Clientes, configuración y reportes</p>
-          <p className="flex items-center gap-2 text-sm text-ink-500"><Lock className="size-4" aria-hidden /> Gestionar empleados (solo el administrador)</p>
+          <p className="flex items-center gap-2 text-sm text-ink-500"><Lock className="size-4" aria-hidden /> Gestionar empleados y administradores (solo administradores)</p>
         </section>
       </div>
     </>

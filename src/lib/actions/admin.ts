@@ -1,12 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { requireAdmin, requireStaff } from "@/lib/auth/session";
 import { isValidBolivianMobile, toStoredPhone } from "@/lib/phone";
 import {
   createManualBooking,
+  deleteCustomer,
   markNoShow,
   markRefunded,
   registerPayment,
@@ -129,6 +131,27 @@ export async function setEmployeeAction(userId: string, employee: boolean): Prom
   if (!uuid.safeParse(userId).success) return INVALID;
   const supabase = await createClient();
   const result = await setUserRole(supabase, userId, employee ? "employee" : "customer");
+  if (result.data) refresh();
+  return result;
+}
+
+/** Deletes a customer's account (admin only) and goes back to the customer list. */
+export async function deleteCustomerAction(userId: string): Promise<RpcResult<true>> {
+  await requireAdmin();
+  if (!uuid.safeParse(userId).success) return { data: null, error: "Revisa los datos." };
+  const supabase = await createClient();
+  const result = await deleteCustomer(supabase, userId);
+  if (result.error !== null) return result;
+  refresh();
+  redirect("/admin/clientes");
+}
+
+/** Make an employee a second administrator, or back to employee (admin only; the DB refuses self-demotion). */
+export async function setAdminAction(userId: string, admin: boolean): Promise<Result> {
+  await requireAdmin();
+  if (!uuid.safeParse(userId).success) return INVALID;
+  const supabase = await createClient();
+  const result = await setUserRole(supabase, userId, admin ? "admin" : "employee");
   if (result.data) refresh();
   return result;
 }
